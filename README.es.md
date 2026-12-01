@@ -170,6 +170,13 @@ elegir entre las dos referencias.
 
 La App publicadora del VPS es la única vía automática de fusión. Sus PR de `migrations/*` se integran en `development` con squash tras pasar CI, sin revisión humana.
 
+Para publicar una versión, cierra su entrada del changelog en la rama que se
+va a revisar con `python3 scripts/check_release.py --finalize-changelog YYYY-MM-DD`
+y usa la fecha prevista de publicación. La CI comprueba la entrada fechada
+en las PR a `main` y el workflow de publicación la valida antes de crear el
+tag. Si cambia la rama destino de una PR, cierra y vuelve a abrir la PR para
+ejecutar la CI con el nuevo destino.
+
 ## Licencia y fuentes
 
 El material original se distribuye bajo [CC BY-NC-SA 4.0 Internacional](LICENSE).

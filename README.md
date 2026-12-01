@@ -169,6 +169,12 @@ references.
 
 The VPS publisher App is the only automated merge path. Its `migrations/*` PRs can reach `development` by squash after CI, without a human review.
 
+For a release, finalize the current changelog entry in the branch being
+reviewed with `python3 scripts/check_release.py --finalize-changelog YYYY-MM-DD`,
+using the planned release date. CI checks the dated entry on PRs to `main`
+and the publishing workflow checks it again before tagging. If a PR's
+target branch changes, close and reopen the PR to run CI for the new target.
+
 ## License and data sources
 
 Original project material is licensed under [CC BY-NC-SA 4.0 International](LICENSE).

@@ -1,0 +1,34 @@
+# Local configuration and tools
+.DS_Store
+.idea/
+.env
+.env.*
+!.env.example
+!.env.migrate.example
+.venv/
+venv/
+
+# Python and build outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+
+# Frontend dependencies and generated output
+node_modules/
+.svelte-kit/
+coverage/
+playwright-report/
+test-results/
+/frontend/docs/
+
+# Local BOE state
+/var/
+/migrations/boe/.lock
+/migrations/boe/**/.pending-*

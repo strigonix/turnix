@@ -1,0 +1,2 @@
+migrations/boe/versions/*.py text eol=lf
+migrations/boe/payloads/*.json.gz binary

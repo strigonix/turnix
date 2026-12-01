@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251219185601">
+  <metadatos>
+    <identificador>BOE-A-2013-13804</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="9219">Ministerio de Industria, Energía y Turismo</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20131226</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Resolución de 26 de diciembre de 2013, de la Dirección General de Política Energética y Minas, por la que se publica la tarifa de último recurso de gas natural.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20131231</fecha_publicacion>
+    <diario_numero>313</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>107067</pagina_inicial>
+    <pagina_final>107069</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2013/12/31/pdfs/BOE-A-2013-13804.pdf</url_pdf>
+    <url_epub>
+      <url_epub>https://www.boe.es/diario_boe/epub.php?id=BOE-A-2013-13804</url_epub>
+    </url_epub>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia/>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/res/2013/12/26/(2)</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/res/2013/12/26/(2)">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/res"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2013-13804</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2013-12-26</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(2)</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/619"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1624"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1625"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/res"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2013-13804</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2013-12-26</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(2)</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/619"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1624"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1625"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/res/2013/12/26/(2)"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Resolución de 26 de diciembre de 2013, de la Dirección General de Política Energética y Minas, por la que se publica la tarifa de último recurso de gas natural.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2013-12-31</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa/epub">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/epub+zip"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2013/12/26/(2)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="619" orden="">Carburantes y combustibles</materia>
+      <materia codigo="1624" orden="">Consumidores y usuarios</materia>
+      <materia codigo="1625" orden="">Consumo de energía</materia>
+      <materia codigo="3889" orden="">Gas</materia>
+      <materia codigo="5665" orden="">Precios</materia>
+      <materia codigo="6806" orden="">Suministro de energía</materia>
+      <materia codigo="6827" orden="">Tarifas</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el 1 de enero de 2014.</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2009-10329" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>Orden ITC/1660/2009, de 22 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-2001-17027" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>Art. 25.1 del Real Decreto 949/2001, de 3 de agosto</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1998-23284" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 34/1998, de 7 de octubre</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-2014-917" orden="">
+          <palabra codigo="203">SE CORRIGEN errores</palabra>
+          <texto>, por Resolución de 28 de enero de 2014</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="106" orden="">Consumidores y usuarios</alerta>
+      <alerta codigo="115" orden="">Energía</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">La Ley 12/2007, de 2 de julio, por la que se modifica la Ley 34/1998, de 7 de octubre, del sector de hidrocarburos, con el fin de adaptarla a lo dispuesto en la Directiva 2003/55/CE del Parlamento Europeo y del Consejo, de 26 de junio de 2003, sobre normas comunes para el mercado interior del gas natural, modificó el artículo 93 de la referida Ley del sector de hidrocarburos, definiendo la tarifa de último recurso.</p>
+    <p class="parrafo">El Acuerdo del Consejo de Ministros de 3 de abril de 2009, mediante el que se modifica el calendario previsto inicialmente en la disposición transitoria quinta de la Ley 12/2007, de 2 de julio, por la que se modifica la Ley 34/1998, de 7 de octubre, del Sector de Hidrocarburos, con el fin de adaptarla a lo dispuesto en la Directiva 2003/55/CE del Parlamento Europeo y del Consejo, de 26 de junio de 2003, sobre normas comunes para el mercado interior del gas natural, establece que a partir del 1 de julio de 2009 tendrán derecho al suministro de último recurso los consumidores conectados a presiones inferiores a 4 bar, con consumos anuales no superiores a 50.000 kWh/año.</p>
+    <p class="parrafo">En desarrollo de la Ley 34/1998, de 7 de octubre; el Real Decreto 949/2001, de 3 de agosto, por el que se regula el acceso de terceros a las instalaciones gasistas y se establece un sistema económico integrado del sector de gas natural, establece en su artículo 25.1 que el Ministro, mediante orden y previo Acuerdo de la Comisión Delegada del Gobierno para Asuntos Económicos, dictará las disposiciones necesarias para el establecimiento de las tarifas de venta de gas natural. Asimismo, este artículo dispone que en dichas órdenes se establecerán los valores concretos de las tarifas y precios o un sistema de determinación y actualización de los mismos.</p>
+    <p class="parrafo">En cumplimiento de lo anterior, el Ministro de Industria Turismo y Comercio dictó la Orden ITC/1506/2010, de 8 de junio, que modifica la ITC/1660/2009, de 22 de junio, por la que se establece la metodología de cálculo de la tarifa de último recurso de gas natural (en adelante llamada Orden de Metodología). El artículo 10 de dicha orden establece que las revisiones de la tarifa de último recurso de gas natural se realizarán mediante resolución de la Dirección General de Política Energética y Minas. Los términos fijos y variables de las tarifas se actualizarán en el momento en que se produzca alguna modificación en los términos fijos y variables de los peajes y cánones de acceso al sistema o en los coeficientes de mermas en vigor. El término variable se actualizará con carácter trimestral, desde el día 1 de los meses de enero, abril, julio y octubre de cada año, siempre que el coste de la materia prima experimente una variación al alza o a la baja superior al 2 %.</p>
+    <p class="parrafo">Asimismo, la Ley 34/1998, de 7 de octubre, dispone el régimen transitorio de los gases manufacturados en territorios insulares, de manera que hasta la finalización y puesta en marcha de las instalaciones que permitan el suministro de gas natural las empresas distribuidoras podrán efectuar el suministro de gases manufacturados. La Orden ITC/1660/2009, de 22 de junio, determina las tarifas aplicables al suministro de gases manufacturados en territorios insulares hasta la llegada del gas natural, en aplicación de lo dispuesto en el artículo 25.1 del Real Decreto 949/2001, de 3 de agosto. La disposición adicional única de dicha orden, establece que las tarifas a aplicar por las empresas distribuidoras de gases manufacturados por canalización en territorios insulares las determinará la Dirección General de Política Energética y Minas.</p>
+    <p class="parrafo_2">En su virtud, teniendo en cuenta los peajes y cánones en vigor, esta Dirección General de Política Energética y Minas ha resuelto lo siguiente:</p>
+    <p class="articulo">Primero.</p>
+    <p class="parrafo">Los precios sin impuestos de la tarifa de último recurso de gas natural que estarán en vigor desde las cero horas del día 1 de enero de 2014, serán los indicados a continuación:</p>
+    <table class="tabla">
+      <tr>
+        <td rowspan="2">
+</td>
+        <td colspan="2">
+          <p class="cabeza_tabla">Tarifa</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Fijo</p>
+          <p class="cabeza_tabla">(€/Cliente)/mes</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Variable</p>
+          <p class="cabeza_tabla">cent./KWh</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">TUR.1 Consumo inferior o igual a 5.000 KWh/año</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">4,38</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5,725877</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">TUR.2 Consumo superior a 5.000 kWh/año e inferior o igual a 50.000 kWh/año.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">8,88</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5,038477</p>
+        </td>
+      </tr>
+    </table>
+    <p class="articulo">Segundo.</p>
+    <p class="parrafo">Los precios sin impuestos de la tarifa de suministro de gas natural aplicables a los consumidores de las Islas Canarias, que estarán en vigor desde las cero horas del día 1 de enero de 2014, serán los indicados a continuación:</p>
+    <table class="tabla">
+      <tr>
+        <td rowspan="2">
+</td>
+        <td colspan="2">
+          <p class="cabeza_tabla">Tarifa</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Fijo</p>
+          <p class="cabeza_tabla">(€/Cliente)/mes</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Variable</p>
+          <p class="cabeza_tabla">cent./KWh</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">T.1 Consumo inferior o igual a 5.000 KWh/año</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">4,38</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5,725877</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">T.2 Consumo superior a 5.000 kWh/año e inferior o igual a 50.000 kWh/año.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">8,88</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5,038477</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">T.3 Consumo superior a 50.000 kWh/año e inferior o igual a 100.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">56,07</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">4,408877</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">T.4 Consumo superior a 100.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">82,82</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">4,098377</p>
+        </td>
+      </tr>
+    </table>
+    <p class="articulo">Tercero.</p>
+    <p class="parrafo">Los valores de los parámetros definidos en el apartado 5 del artículo 6 de la Orden de metodología de cálculo, y sus actualizaciones, son los siguientes:</p>
+    <p class="parrafo_2">Tmbuque = 120.283 m<sup>3.</sup></p>
+    <p class="parrafo">Cmi (TUR.1) = 2.437 kWh/cliente.</p>
+    <p class="parrafo">Cmi (TUR.2) = 9.419 kWh/cliente.</p>
+    <p class="parrafo">fc = 0,36.</p>
+    <p class="parrafo">%GNL (expresado en tanto por uno) = 0,60.</p>
+    <p class="parrafo">fconv = 6.792 kWh/m3 GNL.</p>
+    <p class="parrafo">Emax (TUR.1) = 11 GWh/día.</p>
+    <p class="parrafo">Emax (TUR.2) = 37 GWh/día.</p>
+    <p class="parrafo">GNd (TUR.1) = 10.551 MWh/día.</p>
+    <p class="parrafo">GNd (TUR.2) = 34.791 MWh/día.</p>
+    <p class="parrafo">n1 = 3.917.513.</p>
+    <p class="parrafo">n2 = 3.341.774.</p>
+    <p class="parrafo">mr = 0,005%, mt = 0,2%, md = 1%.</p>
+    <p class="articulo">Cuarto.</p>
+    <p class="parrafo">El coste de la materia prima y los diferentes elementos que la componen son:</p>
+    <table class="tabla">
+      <tr>
+        <td rowspan="3">
+          <p class="cabeza_tabla">Coste materia Prima</p>
+        </td>
+        <td colspan="6">
+          <p class="cabeza_tabla">Componentes principales (cent/kWh)</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <p class="cabeza_tabla">Gas de base</p>
+        </td>
+        <td colspan="3">
+          <p class="cabeza_tabla">Gas de Invierno</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Subasta</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Referencia</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Subasta</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Referencia</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cabeza_tabla">C<sub>n</sub></p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">A<sub>n</sub></p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Pb<sub>n</sub></p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">RB<sub>n</sub></p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">B<sub>n</sub></p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Pi<sub>n</sub></p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Rl<sub>n</sub></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">2,667280</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">0,140764</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3,111</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2,759783</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">0,242297</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3,255</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1,976103</p>
+        </td>
+      </tr>
+    </table>
+    <table class="tabla_ancha">
+      <tr>
+        <td>
+          <p class="cabeza_tabla">BR6n</p>
+          <p class="cabeza_tabla">($/Bbl)</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">BR6<sub>0</sub></p>
+          <p class="cabeza_tabla">($/Bbl)</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">T<sub>n</sub></p>
+          <p class="cabeza_tabla">($/€)</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">T<sub>0</sub></p>
+          <p class="cabeza_tabla">($/€)</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">HH</p>
+          <p class="cabeza_tabla">(cent/kWh)</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">NBP</p>
+          <p class="cabeza_tabla">(cent/kWh)</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">109,7948</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">107,65907</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1,35975</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1,34097</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1,0729</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2,8793</p>
+        </td>
+      </tr>
+    </table>
+    <p class="articulo">Quinto.</p>
+    <p class="parrafo">Para el cálculo de la facturación del suministro de gas natural por canalización medido por contador, durante el período que incluya la fecha de entrada en vigor de esta Resolución, se repartirá el consumo total del periodo facturado de forma proporcional a los días a los que apliquen las distintas Resoluciones en vigor. A los consumos resultantes, les será de aplicación el precio en vigor en cada periodo, que deberá incluir los impuestos vigentes en los mismos.</p>
+    <p class="articulo">Sexto.</p>
+    <p class="parrafo">La presente resolución surtirá efectos el 1 de enero de 2014.</p>
+    <p class="parrafo_2">Contra la presente resolución cabe interponer recurso de alzada ante el Sr. Secretario de Estado de Energía, en el plazo de un mes, de acuerdo con lo establecido en la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
+    <p class="parrafo_2">Madrid, 26 de diciembre de 2013.–El Director General de Política Energética y Minas, Jaime Suárez Pérez-Lucas.</p>
+  </texto>
+</documento>

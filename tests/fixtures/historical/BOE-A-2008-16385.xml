@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251219125601">
+  <metadatos>
+    <identificador>BOE-A-2008-16385</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="5251">Ministerio de Industria, Turismo y Comercio</departamento>
+    <rango codigo="1350">Orden</rango>
+    <fecha_disposicion>20081010</fecha_disposicion>
+    <numero_oficial>ITC/2857/2008</numero_oficial>
+    <titulo>Orden ITC/2857/2008, de 10 de octubre, por la que se establece la tarifa del suministro de último recurso de gas natural.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20081011</fecha_publicacion>
+    <diario_numero>246</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>40985</pagina_inicial>
+    <pagina_final>40987</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2008/10/11/pdfs/A40985-40987.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>20081012</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/o/2008/10/10/itc2857</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/o/2008/10/10/itc2857">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/o"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2008-16385</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-10-10</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">itc2857</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1625"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/o"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2008-16385</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-10-10</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">itc2857</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1625"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:corrected_by rdf:resource="https://www.boe.es/eli/es/o/2008/10/10/itc2857/corrigendum/20081014/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/o/2008/10/10/itc2857"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Orden ITC/2857/2008, de 10 de octubre, por la que se establece la tarifa del suministro de último recurso de gas natural.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-10-11</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/2008/10/10/itc2857/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="1625" orden="">Consumo de energía</materia>
+      <materia codigo="3889" orden="">Gas</materia>
+      <materia codigo="5665" orden="">Precios</materia>
+      <materia codigo="6806" orden="">Suministro de energía</materia>
+      <materia codigo="6827" orden="">Tarifas</materia>
+    </materias>
+    <notas/>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2007-22461" orden="2015">
+          <palabra codigo="270">MODIFICA</palabra>
+          <texto>la disposición adicional 5.2 de la Orden ITC/3863/2007, de 28 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-2007-22459" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>la Orden ITC/3861/2007, de 28 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-2007-14486" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 1068/2007, de 27 de julio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-2001-17027" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 949/2001, de 3 de agosto</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-2020-17346" orden="">
+          <palabra codigo="270">SE MODIFICA</palabra>
+          <texto>el art. 4, por Orden TED/1286/2020, de 29 de diciembre</texto>
+        </posterior>
+        <posterior referencia="BOE-A-2009-5844" orden="">
+          <palabra codigo="270">SE MODIFICA</palabra>
+          <texto>el art. 2.5, por Orden ITC/863/2009, de 2 de abril</texto>
+        </posterior>
+        <posterior referencia="BOE-A-2008-16488" orden="">
+          <palabra codigo="202">CORRECCIÓN de erratas</palabra>
+          <texto>en BOE núm. 248, de 14 de octubre de 2008</texto>
+        </posterior>
+        <posterior referencia="BOE-A-2009-10329" orden="">
+          <palabra codigo="331">SE DICTA EN RELACIÓN</palabra>
+          <texto>estableciendo la metodología de cálculo, por Orden ITC/1660/2009, de 22 de junio</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="106" orden="">Consumidores y usuarios</alerta>
+      <alerta codigo="115" orden="">Energía</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="ATEXTO_NORMAL">
+La Ley 12/2007, de 2 de julio, por la que se modifica la Ley 34/1998, de 7 de octubre, del sector de hidrocarburos, con el fin de adaptarla a lo dispuesto en la Directiva 2003/55/CE del Parlamento Europeo y del Consejo, de 26 de junio de 2003, sobre normas comunes para el mercado interior del gas natural, modificó el artículo 93 de la referida Ley del sector de hidrocarburos definiendo la tarifa de último recurso.
+En desarrollo de la Ley del sector de hidrocarburos, el artículo 22.3 del Real Decreto 949/2001, de 3 de agosto, por el que se regula el acceso de terceros a las instalaciones gasistas y se establece un sistema económico integrado del sector de gas natural, contiene un mandato al Ministro de Industria, Turismo y Comercio, para que, previo informe de la Comisión Nacional de Energía, establezca, antes del día 1 de enero de cada año, la retribución que corresponda percibir a las empresas distribuidoras por la actividad de suministro de gas a tarifa.
+Además, complementariamente, el artículo 25.1 del mismo Real Decreto 949/2001, de 3 de agosto, prevé que el Ministro, mediante orden y previo Acuerdo de la Comisión Delegada del Gobierno para Asuntos Económicos, dictará las disposiciones necesarias para el establecimiento de las tarifas de venta de gas natural, los precios de cesión de gas natural para los distribuidores, y de los peajes y cánones de los servicios básicos de acceso por terceros.
+Por otra parte, el Real Decreto 1068/2007, de 27 de julio, por el que se regula la puesta en marcha del suministro de último recurso en el sector del gas natural, determinó en su artículo 1 las empresas comercializadoras que debían asumir la obligación de suministro de último recurso en el territorio peninsular y Baleares.
+En cumplimiento de lo anterior, el Ministro de Industria Turismo y Comercio dictó la Orden ITC/3861/2007, de 28 de diciembre, por la que se establece la tarifa de último recurso del sistema de gas natural para el año 2008, en cuyo artículo 1 se determina el procedimiento de cálculo en aplicación a partir del 1 de julio de 2008, aunque se establece que dejará de ser de aplicación a partir del mes de octubre.
+Además el artículo 3 de dicha Orden ITC/3861/2007, de 28 de diciembre, establece que la Dirección General de Política Energética y Minas revisará el término variable de los precios máximos, de acuerdo con la metodología que establezca el Ministerio de Industria, Turismo y Comercio a partir del mes de octubre de 2008.
+La presente orden establece la forma de cálculo de los precios máximos que constituirán la tarifa de último recurso a partir del 12 de octubre de 2008. Ésta deberá adaptarse conforme se desarrolle el procedimiento de subasta que se empleará para la determinación del coste del gas natural.
+Esta orden ha sido sometida a informe de la Comisión Nacional de Energía, para cuya elaboración se han tenido en cuenta las alegaciones formuladas en el trámite de audiencia efectuado a través del Consejo Consultivo de Hidrocarburos.
+Mediante acuerdo de 9 de octubre de 2008, la Comisión Delegada del Gobierno para Asuntos Económicos ha autorizado al Ministro de Industria, Turismo y Comercio a dictar la presente orden.
+En su virtud, previo Acuerdo de la Comisión Delegada del Gobierno para Asuntos Económicos, dispongo:
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 1. Objeto y ámbito de aplicación.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. Constituye el objeto de esta orden la determinación de la forma de cálculo de los precios máximos a los que los comercializadores de último recurso podrán suministrar gas natural a los consumidores con derecho a acogerse al suministro de último recurso. Asimismo, se fijan los precios máximos aplicables a partir del 12 de octubre de 2008.
+</p>
+    <p class="ATEXTO_NORMAL">
+2. La presente orden será de aplicación a los gases manufacturados suministrados por canalización en territorios insulares de acuerdo con la disposición transitoria vigésima de la Ley 34/1998, de 7 de octubre, del sector de hidrocarburos y no será de aplicación a los gases licuados del petróleo por canalización.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 2.  Cálculo de los precios máximos de último recurso.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. De acuerdo con lo establecido en el artículo 93.4 de la referida Ley del sector de hidrocarburos, el sistema de cálculo de los precios máximos incluirá de forma aditiva el coste de la materia prima, los peajes de acceso que correspondan, los costes de comercialización y los costes derivados de la seguridad de suministro.
+</p>
+    <p class="ATEXTO_NORMAL">
+2. Los precios máximos de último recurso se compondrán de un término fijo por cliente y mes, y de un término variable por unidad de energía. Ambos términos se establecerán para distintos niveles de consumo.
+Los costes fijos de acceso a las instalaciones de transporte y distribución de gas natural se incluirán en el término fijo. Los costes variables de acceso a las instalaciones de transporte y distribución, el coste de la materia prima y el margen de comercialización se incluirán en el término variable.
+3. El término fijo se actualizará conforme se modifiquen los peajes de acceso a las instalaciones.
+4. El término variable se actualizará igualmente conforme se modifiquen los peajes de acceso. Asimismo, este término se revisará con carácter trimestral, en los meses de abril, julio y octubre de cada año, siempre que la media aritmética de las variaciones de los términos variables, calculados según se establece a continuación, supere el 1%.
+Las revisiones trimestrales se realizarán mediante resolución de la Dirección General de Política Energética y Minas, con entrada en vigor el 12 de cada mes, en aplicación de la siguiente fórmula:
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Tvkn = Tvkn-1 + ∆Tvn
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Donde:
+Tvkn es el nuevo término variable aplicar para cada nivel de consumo de referencia «k», en el trimestre «n».
+</p>
+    <p class="ATEXTO_NORMAL">
+Tvkn-1 es el término variable en vigor para cada nivel de consumo de referencia «k», en el trimestre «n-1».
+∆Tvn es el incremento del término variable que será aplicable para el trimestre «n» y que se calculará de acuerdo a lo establecido en el apartado siguiente.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+5. El incremento del término variable que se aplicará para cada trimestre (∆Tvn), se calculará mediante la siguiente formula:
+∆Tvn (cts/kWh) =Fn - Fn-1
+</p>
+    <p class="RBC_RED_CENTRO">
+F = (126,947628 + 0,119565*GO_GL + 0,012436*GO_ARA + + 0,119729*F1%_GL + 0,00703*F1%_ARA + + 0,059865*F3.5%_GL + 0,00703*F3.5%_ARA)/(100*E)
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Donde:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+G O_GL es la cotización del gasoil de 0,2% de azufre en Génova-Lavera.
+</p>
+    <p class="ATEXTO_NORMAL">
+GO_ARA es la cotización del gasoil de 0,2% de azufre en Ámsterdam/Rótterdam/Amberes.
+F1% _GL es la cotización del fueloil 1% de azufre en Génova-Lavera.
+F1%_ARA es la cotización del fueloil 1% de azufre en Ámsterdam/Rótterdam/Amberes.
+F3.5 %_GL es la cotización del fueloil 3,5% de azufre en Génova-Lavera.
+F3.5%_ARA es la cotización del fueloil 3,5% de azufre en Ámsterdam/Rótterdam/Amberes.
+E es la media del tipo de cambio diario en Dólares/Euro durante el trimestre anterior, publicado por el Banco de España o el Banco Central Europeo.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Las cotizaciones utilizadas corresponden a las medias durante el semestre anterior, de los productos en posición CIF, publicadas en el Platts Oilgram, en el Platts PEM o nPLEUSCAN, expresadas en $/Tm.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 3. Precios en vigor a partir del 12 de octubre de 2008.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Desde las cero horas del 12 de octubre de 2008, los precios máximos de la tarifa de último recurso de suministro de gas natural serán los recogidos en el anexo de la presente orden.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 4. Condiciones generales aplicables.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. Los comercializadores de último recurso deberán informar en todas sus facturas a los consumidores que cumplan las condiciones para acceder al suministro de último recurso, de que los consumidores son libres para elegir suministrador, y de la obligación de los comercializadores de último recurso de suministrarles a un precio no superior al precio máximo de la tarifa de último recurso que determina la Administración.
+</p>
+    <p class="ATEXTO_NORMAL">
+Asimismo, incluirán en todas sus facturas el listado de empresas comercializadoras que publica la Comisión Nacional de Energía, en cumplimiento de la disposición adicional única del Real Decreto 1068/2007, de 27 de julio, por el que se regula la puesta en marcha del suministro de último recurso, indicando sus teléfonos y páginas web y especificando qué empresas son comercializadoras de último recurso en la península y Baleares y cuáles lo son en las Islas Canarias.
+2. La facturación será mensual o bimestral y corresponderá al consumo registrado durante el periodo especificado en la factura. En el caso de imposibilidad de leer el contador se podrá utilizar una cifra de consumo estimado.
+3. A efectos de la determinación del precio máximo aplicable, los comercializadores de último recurso determinarán el nivel de consumo de referencia aplicable al cliente, de acuerdo con el consumo realizado por éste en el último año natural disponible. En los casos en los que el nivel de consumo real suponga un cambio de nivel de consumo de referencia, el consumidor deberá ser convenientemente informado. En el caso de nuevos consumidores, se determinará el nivel de consumo de referencia aplicable según el consumo previsto anual.
+4. La facturación máxima correspondiente a un período en que hubiera regido más de un precio máximo, se calculará repartiendo el consumo total del período de forma proporcional al tiempo en que hayan estado en vigor cada uno de los precios máximos, excepto para los consumidores con medición diaria, cuya facturación se realizará de acuerdo con dichas medidas.
+5. En la factura deberá figurar el importe a abonar, el nivel de consumo de referencia al que pertenece el cliente y el descuento efectuado, expresado en euros y en porcentaje, respecto a la facturación total que correspondería según el precio máximo de último recurso que fuera aplicable.
+6. El comercializador de último recurso facturará al consumidor en nombre del distribuidor los servicios relacionados con el suministro de gas natural prestados por el distribuidor al consumidor cuyo precio esté regulado.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 5. Unidades de facturación y medida.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. Para efectuar la conversión de la unidad de medida de los contadores, m3, a la unidad de medida establecida en las tarifas, kWh, se utilizará un coeficiente que deberá tener en cuenta las condiciones de medida del punto de suministro y el poder calorífico superior (PCS) en fase gas medido a 0 ºC y 760 milímetros de columna de mercurio. Dichos coeficientes deberán detallarse en la facturación de las tarifas como variables que sirven de base para el cálculo de las cantidades resultantes.
+</p>
+    <p class="ATEXTO_NORMAL">
+2. A estos efectos, el Gestor Técnico del Sistema deberá comunicar mensualmente a la Comisión Nacional de Energía, a las empresas suministradoras y a los órganos competentes de las comunidades autónomas donde éstas operen, los coeficientes aplicados a los clientes en las distintas zonas geográficas, así como la justificación de los mismos.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional única. Modificación de la Orden ITC/3863/2007, de 28 de diciembre, por la que se establecen los peajes y cánones asociados al acceso de terceros a las instalaciones gasistas para el año 2008 y se actualizan determinados aspectos relativos a la retribución de las actividades reguladas del sector gasista.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+La disposición adicional quinta.2 de la Orden ITC/3863/2007, de 28 de diciembre, queda redactada como sigue:
+«2. De la totalidad del gas propiedad de los usuarios, se descontará, en concepto de mermas por pérdidas y diferencias de medición, las cantidades de gas que resulten de la aplicación de los porcentajes estándar que se indican a continuación:
+Plantas de regasificación (coeficiente Cr): 0,05 por ciento del gas descargado en las plantas de regasificación.
+</p>
+    <p class="ATEXTO_NORMAL">
+Almacenamientos subterráneos (coeficiente Ca): 0 por ciento del gas inyectado en los almacenamientos subterráneos.
+Red de transporte (coeficiente Ct): 0,2 por ciento de las entradas de gas al sistema de transporte por gasoducto (por conexiones internacionales, por yacimientos, desde plantas de regasificación o desde otros puntos de entrada fuera del sistema gasista).
+</p>
+    <p class="ATEXTO_BLANCO_6">
+El Gestor Técnico del Sistema impartirá las instrucciones técnicas necesarias para lograr una ubicación adecuada de dichas cantidades de gas, en función de las mermas reales observadas en cada una de las instalaciones.»
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición derogatoria única. Derogación normativa.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Quedan derogadas cuantas disposiciones de igual o inferior rango se opongan a lo establecido en esta orden.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición final única. Entrada en vigor.
+</p>
+    <p class="ATEXTOySIGUIENTE">
+La presente orden entrará en vigor a las cero horas del 12 de octubre de 2008.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Madrid, 10 de octubre de 2008.-El Ministro de Industria, Turismo y Comercio, Miguel Sebastián Gascón.
+</p>
+    <p class="NBC_SUBCAPITULO">
+ANEXO
+Precios de la tarifa de suministro de último recurso de gas natural</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Nivel de consumo de referencia</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Término fijo
+Tfi
+€/cliente/mes</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Término variable
+Tvi
+cent/kWh</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p> </p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p> </p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p> </p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.1 Consumo inferior o igual 5.000 kWh/año	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,65</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>5,909427</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.2 Consumo superior a 5.000 kWh/año e inferior o igual a 50.000 kWh/año	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>5,72</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>5,145527</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.3 Consumo superior a 50.000 kWh/año e inferior o igual a 100.000 kWh/año	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>44,17</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>4,203727</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.4 Consumo superior a 100.000 kWh/año	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>65,77</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3,936027</p>
+        </td>
+      </tr>
+    </table>
+  </texto>
+</documento>

@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251219132601">
+  <metadatos>
+    <identificador>BOE-A-2009-10756</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="5251">Ministerio de Industria, Turismo y Comercio</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20090629</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Resolución de 29 de junio de 2009, de la Dirección General de Política Energética y Minas, por la que se hace pública la tarifa de último recurso de gas natural.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20090630</fecha_publicacion>
+    <diario_numero>157</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>54602</pagina_inicial>
+    <pagina_final>54603</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2009/06/30/pdfs/BOE-A-2009-10756.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>20090701</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/res/2009/06/29/(2)</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/res/2009/06/29/(2)">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/res"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2009-10756</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-06-29</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(2)</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1625"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5724"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/res"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2009-10756</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-06-29</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(2)</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1625"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5724"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/res/2009/06/29/(2)"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Resolución de 29 de junio de 2009, de la Dirección General de Política Energética y Minas, por la que se hace pública la tarifa de último recurso de gas natural.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-06-30</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2009/06/29/(2)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="1625" orden="">Consumo de energía</materia>
+      <materia codigo="3889" orden="">Gas</materia>
+      <materia codigo="5665" orden="">Precios</materia>
+      <materia codigo="5724" orden="">Producción de energía</materia>
+      <materia codigo="6806" orden="">Suministro de energía</materia>
+      <materia codigo="6827" orden="">Tarifas</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el 1 de julio de 2009.</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2009-10329" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>Orden ITC/1660/2009, de 22 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-2001-17027" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>art. 25.1 del Real Decreto 949/2001, de 3 de agosto</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1998-23284" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 34/1998, de 7 de octubre</texto>
+        </anterior>
+      </anteriores>
+      <posteriores/>
+    </referencias>
+    <alertas>
+      <alerta codigo="106" orden="">Consumidores y usuarios</alerta>
+      <alerta codigo="115" orden="">Energía</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">La Ley 34/1998, de 7 de octubre, del sector de hidrocarburos, establece que la tarifa de último recurso será el precio máximo que podrán cobrar los comercializadores que hayan sido designados como suministradores de último recurso, a los consumidores que, de acuerdo con la normativa vigente para esta tarifa, tengan derecho a acogerse a la misma.</p>
+    <p class="parrafo">Asimismo, la Ley 34/1998, de 7 de octubre, dispone el régimen transitorio de los gases manufacturados en territorios insulares, de manera que hasta la finalización y puesta en marcha de las instalaciones que permitan el suministro de gas natural, las empresas distribuidoras podrán efectuar el suministro de gases manufacturados.</p>
+    <p class="parrafo">El Acuerdo del Consejo de Ministros de 3 de abril de 2009, mediante el que se modifica el calendario previsto inicialmente en la disposición transitoria quinta de la Ley 12/2007, de 2 de julio, por la que se modifica la Ley 34/1998, de 7 de octubre, del sector de hidrocarburos, con el fin de adaptarla a lo dispuesto en la Directiva 2003/55/CE del Parlamento Europeo y del Consejo, de 26 de junio de 2003, sobre normas comunes para el mercado interior del gas natural, establece que a partir del 1 de julio de 2009 tendrán derecho al suministro de último recurso los consumidores conectados a presiones inferiores a 4 bar, con consumos anuales no superiores a 50.000 kWh/año.</p>
+    <p class="parrafo">En desarrollo de la Ley del sector de hidrocarburos, el Real Decreto 949/2001, de 3 de agosto, por el que se regula el acceso de terceros a las instalaciones gasistas y se establece un sistema económico integrado del sector de gas natural, establece en su artículo 25.1 que el Ministro, mediante orden y previo Acuerdo de la Comisión Delegada del Gobierno para Asuntos Económicos, dictará las disposiciones necesarias para el establecimiento de las tarifas de venta de gas natural. Asimismo, este artículo dispone que en dichas órdenes se establecerán los valores concretos de las tarifas y precios o un sistema de determinación y actualización de los mismos.</p>
+    <p class="parrafo">En cumplimiento de lo dispuesto en el artículo anterior, el Ministro de Industria, Turismo y Comercio dictó la Orden ITC/1660/2009, de 22 de junio, por la que se establece la metodología de cálculo de la tarifa de último recurso de gas natural, en cuyo artículo 10.2 se determina que las revisiones de dicha tarifa se realizarán mediante resolución de la Dirección General de Política Energética y Minas.</p>
+    <p class="parrafo">En su virtud, esta Dirección General de Política Energética y Minas ha resuelto:</p>
+    <p class="parrafo_2">Primero.–Desde las cero horas del día 1 de julio de 2009, los precios máximos de la tarifa de último recurso de suministro de gas natural serán los indicados a continuación:</p>
+    <table>
+      <tr>
+        <td rowspan="2">
+          <p class="t_cabeza_tabla">Tarifa</p>
+        </td>
+        <td colspan="2">
+          <p class="t_cabeza_tabla">Término</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cabeza_tabla">Fijo <br/>(€/Cliente)/mes</p>
+        </td>
+        <td>
+          <p class="t_cabeza_tabla">Variable <br/>cent/kWh</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">TUR.1 Consumo inferior o igual a 5.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">3,90</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">4,350766</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">TUR.2 Consumo superior a 5.000 kWh/año e inferior o igual a 50.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">7,84</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">3,786566</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo_2">Segundo.–Las facturaciones de los consumos correspondientes a los suministros de gas natural por canalización medidos por contador, relativas al período que incluya la fecha de entrada en vigor de esta Resolución, o en su caso, de otras Resoluciones anteriores o posteriores relativas al mismo período de facturación, se calcularán repartiendo proporcionalmente el consumo total correspondiente al periodo facturado a los días anteriores y posteriores a cada uno de dichas fechas, aplicando a los consumos resultantes del reparto los precios que corresponden a las distintas Resoluciones aplicables.</p>
+    <p class="parrafo">Tercero.–La tarifa a aplicar a los consumidores de gases manufacturados por canalización situados en territorios insulares, en tanto en cuanto no se disponga de suministro de gas natural son las que se indican a continuación:</p>
+    <table>
+      <tr>
+        <td rowspan="2">
+          <p class="t_cabeza_tabla">Tarifa</p>
+        </td>
+        <td colspan="2">
+          <p class="t_cabeza_tabla">Término</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cabeza_tabla">Fijo <br/>(€/Cliente)/mes</p>
+        </td>
+        <td>
+          <p class="t_cabeza_tabla">Variable <br/>cent/kWh</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">T.1 Consumo inferior o igual a 5.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">3,90</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">4,350766</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">T.2 Consumo superior o a 5.000 kWh/año e inferior o igual a 50.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">7,84</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">3,786566</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">T.3 Consumo superior o a 50.000 kWh/año e inferior o igual a 100.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">48,89</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">3,184487</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">T.4 Consumo superior a 100.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">146,54</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">2,934587</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo_2">Cuarto.–El precio máximo aplicable por un comercializador de último recurso a consumidores con consumos anuales superiores a 50.000 kWh/año e inferiores a 3 GWh/año y suministrados a presiones iguales o inferiores a 4 bar, que no haya negociado con un comercializador un precio de suministro, será el que se indica a continuación:</p>
+    <table>
+      <tr>
+        <td rowspan="2">
+</td>
+        <td colspan="2">
+          <p class="t_cabeza_tabla">Término</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cabeza_tabla">Fijo <br/>(€/Cliente)/mes</p>
+        </td>
+        <td>
+          <p class="t_cabeza_tabla">Variable cent/kWh</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">Consumo superior a 50.000 kWh/año e inferior o igual a 100.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">46,14</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">3,721758</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="t_cuerpo_tabla_normal">Consumo superior a 100.000 kWh/año</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">68,79</p>
+        </td>
+        <td>
+          <p class="t_cuerpo_tabla_normal">3,447925</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo_2">Quinto.– La presente Resolución surtirá efectos a partir del día siguiente al de su publicación en el «Boletín Oficial del Estado».</p>
+    <p class="parrafo_2">Contra la presente resolución, cabe interponer recurso de alzada ante el Secretario de Estado de Energía, en el plazo de un mes, de acuerdo con lo establecido en la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
+    <p class="parrafo_2">Madrid, 29 de junio de 2009.–El Director General de Política Energética y Minas, Jorge Sanz Oliva.</p>
+    <p class="parrafo_2">   </p>
+  </texto>
+</documento>

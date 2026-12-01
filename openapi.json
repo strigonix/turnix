@@ -1,0 +1,840 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Turnix",
+    "description": "Official Spanish TUR gas tariffs and fiscal breakdowns. Dates use Spain's BOE publication calendar, Europe/Madrid. Decimal amounts are encoded as strings.",
+    "version": "0.7.0"
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Live",
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Ready",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prices/current": {
+      "get": {
+        "tags": [
+          "prices"
+        ],
+        "summary": "Current",
+        "description": "Returns the latest known tariff interval that has started. If it has ended, retains the original dates and amounts and sets validity_status to expired.",
+        "operationId": "current_api_v1_prices_current_get",
+        "security": [
+          {
+            "ApiToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "province_code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(0[1-9]|[1-4][0-9]|5[0-2])$",
+              "title": "Province Code"
+            }
+          },
+          {
+            "name": "tax_use",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TaxUse"
+            }
+          },
+          {
+            "name": "professional_use_percent",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 100.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Professional-use percentage for mixed use",
+              "title": "Professional Use Percent"
+            },
+            "description": "Professional-use percentage for mixed use"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentPrices"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Token quota exceeded",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service or tariff data unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prices/history": {
+      "get": {
+        "tags": [
+          "prices"
+        ],
+        "summary": "History",
+        "description": "Returns tariff intervals intersecting the inclusive date range. The earliest accepted start date is 2008-07-01.",
+        "operationId": "history_api_v1_prices_history_get",
+        "security": [
+          {
+            "ApiToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From Date"
+            }
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "To Date"
+            }
+          },
+          {
+            "name": "tariff",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "TUR.1",
+                    "TUR.2",
+                    "TUR.3"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tariff"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "province_code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(0[1-9]|[1-4][0-9]|5[0-2])$",
+              "title": "Province Code"
+            }
+          },
+          {
+            "name": "tax_use",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TaxUse"
+            }
+          },
+          {
+            "name": "professional_use_percent",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 100.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Professional-use percentage for mixed use",
+              "title": "Professional Use Percent"
+            },
+            "description": "Professional-use percentage for mixed use"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalPrices"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Token quota exceeded",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service or tariff data unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CurrentPrices": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "tax_profile": {
+            "$ref": "#/components/schemas/TaxProfile"
+          },
+          "validity_status": {
+            "type": "string",
+            "enum": [
+              "within_validity",
+              "open_ended",
+              "expired"
+            ],
+            "title": "Validity Status"
+          },
+          "prices": {
+            "items": {
+              "$ref": "#/components/schemas/TariffPrice"
+            },
+            "type": "array",
+            "title": "Prices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "tax_profile",
+          "validity_status",
+          "prices"
+        ],
+        "title": "CurrentPrices"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GrossStatus": {
+        "type": "string",
+        "enum": [
+          "available",
+          "professional_use_percent_required",
+          "tax_rules_unverified"
+        ],
+        "title": "GrossStatus"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "Health"
+      },
+      "HistoricalPrices": {
+        "properties": {
+          "from_date": {
+            "type": "string",
+            "format": "date",
+            "title": "From Date"
+          },
+          "to_date": {
+            "type": "string",
+            "format": "date",
+            "title": "To Date"
+          },
+          "tax_profile": {
+            "$ref": "#/components/schemas/TaxProfile"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "next_page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Page"
+          },
+          "prices": {
+            "items": {
+              "$ref": "#/components/schemas/TariffPrice"
+            },
+            "type": "array",
+            "title": "Prices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_date",
+          "to_date",
+          "tax_profile",
+          "page",
+          "page_size",
+          "next_page",
+          "prices"
+        ],
+        "title": "HistoricalPrices"
+      },
+      "PriceTerm": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "const": "EUR",
+            "title": "Currency",
+            "default": "EUR"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "customer/month",
+              "kWh"
+            ],
+            "title": "Unit"
+          },
+          "net": {
+            "type": "string",
+            "title": "Net"
+          },
+          "gross": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gross"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit",
+          "net",
+          "gross"
+        ],
+        "title": "PriceTerm"
+      },
+      "Source": {
+        "properties": {
+          "boe_id": {
+            "type": "string",
+            "title": "Boe Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "published_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Published On"
+          },
+          "resolution_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Resolution Date"
+          },
+          "html_url": {
+            "type": "string",
+            "title": "Html Url"
+          },
+          "xml_url": {
+            "type": "string",
+            "title": "Xml Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "boe_id",
+          "title",
+          "published_on",
+          "resolution_date",
+          "html_url",
+          "xml_url"
+        ],
+        "title": "Source"
+      },
+      "TariffPrice": {
+        "properties": {
+          "tariff": {
+            "type": "string",
+            "enum": [
+              "TUR.1",
+              "TUR.2",
+              "TUR.3"
+            ],
+            "title": "Tariff"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Valid From"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "taxes": {
+            "items": {
+              "$ref": "#/components/schemas/TaxRate"
+            },
+            "type": "array",
+            "title": "Taxes"
+          },
+          "gross_status": {
+            "$ref": "#/components/schemas/GrossStatus"
+          },
+          "fixed": {
+            "$ref": "#/components/schemas/PriceTerm"
+          },
+          "variable": {
+            "$ref": "#/components/schemas/PriceTerm"
+          },
+          "published_variable_cents_per_kwh": {
+            "type": "string",
+            "title": "Published Variable Cents Per Kwh"
+          },
+          "supersedes_boe_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supersedes Boe Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tariff",
+          "valid_from",
+          "valid_until",
+          "source",
+          "taxes",
+          "gross_status",
+          "fixed",
+          "variable",
+          "published_variable_cents_per_kwh",
+          "supersedes_boe_id"
+        ],
+        "title": "TariffPrice"
+      },
+      "TaxProfile": {
+        "properties": {
+          "province_code": {
+            "type": "string",
+            "title": "Province Code"
+          },
+          "territory": {
+            "$ref": "#/components/schemas/Territory"
+          },
+          "tax_use": {
+            "$ref": "#/components/schemas/TaxUse"
+          },
+          "professional_use_percent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Professional Use Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "province_code",
+          "territory",
+          "tax_use"
+        ],
+        "title": "TaxProfile"
+      },
+      "TaxRate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "vat",
+              "igic",
+              "ipsi",
+              "hydrocarbon_excise"
+            ],
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "percent",
+              "EUR/GJ"
+            ],
+            "title": "Unit"
+          },
+          "rate": {
+            "type": "string",
+            "title": "Rate"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "tariff_plus_excise",
+              "energy"
+            ],
+            "title": "Basis"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Valid From"
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date",
+            "title": "Valid Until"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "usage_percent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "unit",
+          "rate",
+          "basis",
+          "valid_from",
+          "valid_until",
+          "sources"
+        ],
+        "title": "TaxRate"
+      },
+      "TaxUse": {
+        "type": "string",
+        "enum": [
+          "general",
+          "non_fuel_or_stationary_engine",
+          "professional_industrial",
+          "mixed_professional_other"
+        ],
+        "title": "TaxUse"
+      },
+      "Territory": {
+        "type": "string",
+        "enum": [
+          "mainland",
+          "balearic_islands",
+          "canary_islands",
+          "ceuta",
+          "melilla"
+        ],
+        "title": "Territory"
+      }
+    },
+    "securitySchemes": {
+      "ApiToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

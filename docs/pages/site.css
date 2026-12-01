@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  font: 1rem/1.55 Inter, system-ui, sans-serif;
+}
+
+header,
+footer {
+  background: var(--shell);
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.bar,
+.content {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.bar {
+  min-height: 4.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-block: 0.6rem;
+}
+
+.logo {
+  display: block;
+  width: 8.5rem;
+  height: auto;
+}
+
+.themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--inset);
+}
+
+button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 0.48rem;
+  padding: 0.35rem 0.65rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: var(--active-bg);
+  border-color: var(--active-line);
+  color: var(--active-text);
+}
+
+main {
+  overflow: auto;
+}
+
+.content {
+  padding-block: clamp(2rem, 7vw, 5rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.intro,
+.card-description {
+  color: var(--muted);
+}
+
+.references {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 0.45rem 1rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  text-decoration: none;
+}
+
+.card strong {
+  font-size: 1.2rem;
+}
+
+.card-description {
+  grid-column: 1 / -1;
+}
+
+.card:hover {
+  border-color: var(--active-line);
+}
+
+.card:hover strong,
+.arrow,
+footer a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

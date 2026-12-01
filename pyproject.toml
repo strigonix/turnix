@@ -1,0 +1,48 @@
+[project]
+name = "turnix"
+version = "0.7.0"
+description = "Spanish TUR gas tariff API backed by official BOE publications"
+readme = "README.md"
+requires-python = ">=3.15.2,<3.16"
+dependencies = [
+  "alembic>=1.20.1",
+  "defusedxml",
+  "fastapi",
+  "httpx",
+  "pydantic",
+  "pymysql[rsa]",
+  "pypdf>=7.2.0",
+  "python-dotenv>=1.2.4",
+  "sqlalchemy",
+  "tzdata",
+  "uvicorn",
+]
+
+[project.scripts]
+turnix = "turnix.cli:main"
+
+[dependency-groups]
+dev = ["mypy", "pytest", "pytest-cov", "ruff", "sphinx", "types-defusedxml"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py315"
+line-length = 100
+extend-exclude = ["migrations/boe/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.15"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["mariadb: requires TURNIX_TEST_DB_URL pointing to an empty disposable MariaDB database"]
+
+[tool.coverage.report]
+precision = 2

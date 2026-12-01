@@ -1,0 +1,259 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [development, main]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  push:
+    branches: [development]
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  codeql:
+    uses: ./.github/workflows/codeql.yaml
+    permissions:
+      contents: read
+      security-events: write
+
+  branch:
+    name: Branch and version policy
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Check the PR source
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPOSITORY: ${{ github.repository }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          PUBLISHER: ${{ vars.TURNIX_PUBLISHER_LOGIN }}
+        run: |
+          case "$BASE:$HEAD" in
+            development:feature/?*) ;;
+            development:migrations/?*)
+              test "$HEAD_REPO" = "$REPOSITORY"
+              test -n "$PUBLISHER" && test "${AUTHOR,,}" = "${PUBLISHER,,}" || exit 1
+              ;;
+            main:development|main:hotfix/?*) test "$HEAD_REPO" = "$REPOSITORY" ;;
+            *) echo "Open feature/* or authorized migrations/* PRs against development, and development or hotfix/** PRs against main."; exit 1 ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restrict migration pull requests to canonical BOE additions
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'migrations/')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import re
+          import subprocess
+
+          diff = subprocess.check_output(
+              ["git", "diff", "--name-status", "--no-renames", os.environ["BASE_SHA"], "HEAD"],
+              text=True,
+          ).splitlines()
+          if not diff or any(
+              re.fullmatch(r"A\tmigrations/boe/(versions/[0-9a-f]{32}\.py|payloads/[0-9a-f]{32}\.json\.gz)", line)
+              is None for line in diff
+          ):
+              raise SystemExit("Migration PRs may only add canonical BOE revision files.")
+          PYTHON
+      - name: Keep the published BOE history append-only
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only --no-renames --diff-filter=DMT "$BASE_SHA" HEAD -- \
+            migrations/boe/versions migrations/boe/payloads)
+          if [[ -n "$changed" ]]; then
+            echo "Published BOE files cannot be removed or changed."
+            printf '%s\n' "$changed"
+            exit 1
+          fi
+      - name: Check the release version
+        if: github.event_name == 'push' || github.base_ref == 'main'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 scripts/check_release.py --base "$BASE_SHA"
+
+  quality:
+    name: Frontend coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: 0.13.7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.14.0
+      - name: Check backend
+        working-directory: .
+        run: |
+          uv sync --locked --python 3.15.2
+          uv run --no-sync ruff format --check .
+          uv run --no-sync ruff check .
+          uv run --no-sync mypy src tests
+          uv run --no-sync turnix validate-migrations
+      - name: Check frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run check
+          npx playwright install --with-deps chromium
+          npm run test:coverage
+          ../.venv/bin/python ../scripts/check_coverage.py coverage/cobertura-coverage.xml
+          npm run build
+          npm run test:e2e
+      - name: Store the frontend coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/cobertura-coverage.xml
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify the documentation build on pull requests
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build_docs.py "$RUNNER_TEMP/site"
+
+  integration:
+    name: Backend coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: 0.13.7
+      - name: Install backend dependencies
+        working-directory: .
+        run: uv sync --locked --python 3.15.2
+      - name: Start an isolated MariaDB
+        run: |
+          db_password=$(openssl rand -hex 24)
+          root_password=$(openssl rand -hex 24)
+          runtime_password=$(openssl rand -hex 24)
+          echo "::add-mask::$runtime_password"
+          echo "::add-mask::$root_password"
+          echo "::add-mask::$db_password"
+          export MARIADB_ROOT_PASSWORD="$root_password"
+          docker run -d --name ci-mariadb -p 127.0.0.1:13367:3306 \
+            -e MARIADB_ROOT_PASSWORD -e MARIADB_DATABASE=turnix_test \
+            --health-cmd 'healthcheck.sh --connect --innodb_initialized' \
+            --health-interval 2s --health-retries 30 mariadb:11.8
+          for attempt in {1..45}; do
+            if [[ $(docker inspect --format '{{.State.Health.Status}}' ci-mariadb) == healthy ]]; then
+              break
+            fi
+            sleep 2
+          done
+          test "$(docker inspect --format '{{.State.Health.Status}}' ci-mariadb)" = healthy
+          export MYSQL_PWD="$root_password"
+          docker exec -i -e MYSQL_PWD ci-mariadb mariadb -u root turnix_test <<SQL
+          CREATE USER 'ci_app'@'%' IDENTIFIED BY '$db_password';
+          GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, CREATE VIEW, DROP
+            ON turnix_test.* TO 'ci_app'@'%';
+          CREATE DATABASE turnix_archive_test;
+          GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, CREATE VIEW, DROP
+            ON turnix_archive_test.* TO 'ci_app'@'%';
+          CREATE USER 'ci_runtime'@'%' IDENTIFIED BY '$runtime_password';
+          GRANT SELECT, INSERT, UPDATE, DELETE ON turnix_test.* TO 'ci_runtime'@'%';
+          SQL
+
+          echo "TURNIX_RUNTIME_TEST_DB_URL=mysql+pymysql://ci_runtime:$runtime_password@127.0.0.1:13367/turnix_test" >> "$GITHUB_ENV"
+          echo "TURNIX_MIGRATION_DATABASE_URL=mysql+pymysql://ci_app:$db_password@127.0.0.1:13367/turnix_archive_test" >> "$GITHUB_ENV"
+          echo "TURNIX_TEST_DB_URL=mysql+pymysql://ci_app:$db_password@127.0.0.1:13367/turnix_test" >> "$GITHUB_ENV"
+      - name: Replay the published BOE chain in a fresh schema
+        run: |
+          uv run --no-sync turnix validate-migrations
+          cp -R migrations/boe "$RUNNER_TEMP/boe-archive"
+          TURNIX_MIGRATIONS_DIR="$RUNNER_TEMP/boe-archive" uv run --no-sync turnix migrate
+      - name: Run unit and database tests with coverage
+        env:
+          TURNIX_REQUIRE_TEST_DATABASES: '1'
+        run: |
+          uv run --no-sync pytest --cov=turnix --cov-precision=2 --cov-fail-under=80 \
+            --cov-report=term-missing --cov-report=xml:coverage.xml
+          uv run --no-sync python scripts/check_coverage.py coverage.xml
+      - name: Store the backend coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 7
+      - name: Check the container image before merging to main
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: |
+          image="local/turnix:review"
+          docker build -t "$image" .
+          python3 scripts/check_image.py "$image"
+
+  coverage-upload:
+    name: ${{ matrix.layer }} coverage upload
+    if: >-
+      ${{ vars.TURNIX_UPLOAD_COVERAGE == 'true' &&
+          (github.event_name != 'pull_request' ||
+           github.event.pull_request.head.repo.full_name == github.repository) }}
+    needs: [quality, integration]
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      code-quality: write
+      pull-requests: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - layer: Backend
+            artifact: backend-coverage
+            file: coverage.xml
+            language: Python
+          - layer: Frontend
+            artifact: frontend-coverage
+            file: cobertura-coverage.xml
+            language: TypeScript
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.artifact }}
+      - uses: actions/upload-code-coverage@v1
+        with:
+          file: ${{ matrix.file }}
+          language: ${{ matrix.language }}
+          label: ${{ matrix.artifact }}
+
+  required:
+    name: Required checks
+    if: always()
+    needs: [branch, quality, integration, codeql]
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Require all CI jobs to pass
+        env:
+          BRANCH: ${{ needs.branch.result }}
+          QUALITY: ${{ needs.quality.result }}
+          INTEGRATION: ${{ needs.integration.result }}
+          CODEQL: ${{ needs.codeql.result }}
+        run: test "$BRANCH:$QUALITY:$INTEGRATION:$CODEQL" = success:success:success:success

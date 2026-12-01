@@ -3,7 +3,7 @@ name: CodeQL
 on:
   workflow_call:
   push:
-    branches: [feature/initial-release]
+    branches: [development]
 
 jobs:
   analyze:

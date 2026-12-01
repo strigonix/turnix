@@ -157,8 +157,12 @@ elegir entre las dos referencias.
 ## Ramas y pull requests
 
 - Desarrolla las mejoras en `feature/**` y abre una PR contra `development`.
-  Cada mejora se integra con **squash**. Promociona `development` a `main`
-  con una PR separada y un **commit de fusión**.
+  Cada mejora se integra con **squash**.
+- Para promocionar una versión, el code owner lanza **Prepare release
+  promotion** desde `main`. La App toma el estado de `development`, fecha
+  en UTC la entrada de la versión y abre una PR de `release/<versión>` a
+  `main`. Tras pasar CI, el code owner solicita un **commit de fusión**.
+  La App elimina la rama de release después de fusionar.
 - Crea las correcciones críticas desde `main` en `hotfix/**` dentro de este
   repositorio. Abre una PR contra `main` para integrarla con **squash**.
   Si el arreglo aún falta en `development`, llévalo con otra PR desde `feature/**`.
@@ -170,12 +174,11 @@ elegir entre las dos referencias.
 
 La App publicadora del VPS es la única vía automática de fusión. Sus PR de `migrations/*` se integran en `development` con squash tras pasar CI, sin revisión humana.
 
-Para publicar una versión, cierra su entrada del changelog en la rama que se
-va a revisar con `python3 scripts/check_release.py --finalize-changelog YYYY-MM-DD`
-y usa la fecha prevista de publicación. La CI comprueba la entrada fechada
-en las PR a `main` y el workflow de publicación la valida antes de crear el
-tag. Si cambia la rama destino de una PR, cierra y vuelve a abrir la PR para
-ejecutar la CI con el nuevo destino.
+Deja la entrada de la versión como `unreleased` en `development`. Al preparar
+la siguiente versión, copia desde `main` el encabezado ya publicado en la
+siguiente PR normal. Una PR directa de `hotfix/**` incluye su propia
+entrada fechada. Si cambia el destino de una PR, ciérrala y vuelve a abrirla
+para ejecutar la CI con el nuevo destino.
 
 ## Licencia y fuentes
 

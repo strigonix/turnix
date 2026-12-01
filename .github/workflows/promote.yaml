@@ -1,0 +1,35 @@
+name: Prepare release promotion
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && vars.TURNIX_CODE_OWNER != '' && github.actor == vars.TURNIX_CODE_OWNER
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    environment: protected-merge
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate the release app
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.TURNIX_MERGE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TURNIX_MERGE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Date the changelog and open the promotion PR
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 scripts/promote_release.py prepare "$GITHUB_REPOSITORY"

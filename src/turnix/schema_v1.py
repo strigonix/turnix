@@ -1,0 +1,156 @@
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    Column,
+    Date,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    Integer,
+    LargeBinary,
+    MetaData,
+    Numeric,
+    SmallInteger,
+    String,
+    Table,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.dialects.mysql import MEDIUMBLOB, VARBINARY, VARCHAR
+
+metadata = MetaData()
+publications = Table(
+    "boe_publications",
+    metadata,
+    Column("boe_id", String(30), primary_key=True),
+    Column("title", Text, nullable=False),
+    Column("published_on", Date, nullable=False),
+    Column("resolution_date", Date, nullable=False),
+    Column("html_url", String(512), nullable=False),
+    Column("xml_url", String(512), nullable=False),
+    Column("corrects", ForeignKey("boe_publications.boe_id"), unique=True),
+    Column("continues_boe_id", ForeignKey("boe_publications.boe_id")),
+    mysql_engine="InnoDB",
+)
+xml_documents = Table(
+    "boe_xml_documents",
+    metadata,
+    Column("boe_id", ForeignKey("boe_publications.boe_id"), primary_key=True),
+    Column("xml", MEDIUMBLOB, nullable=False),
+    Column("xml_sha256", String(64), nullable=False),
+    Column("saved_at_utc", DateTime, nullable=False),
+    mysql_engine="InnoDB",
+)
+tariff_periods = Table(
+    "tariff_periods",
+    metadata,
+    Column("boe_id", ForeignKey("boe_publications.boe_id"), primary_key=True),
+    Column("product", String(37), primary_key=True),
+    Column("geography", String(20), primary_key=True),
+    Column("valid_from", Date, nullable=False),
+    Column("valid_until", Date),
+    Column("declared_valid_until", Date),
+    Column("rates_source_boe_id", ForeignKey("boe_publications.boe_id")),
+    Index("ix_tariff_period_series_start", "geography", "product", "valid_from"),
+    CheckConstraint("valid_until > valid_from", name="ck_tariff_validity"),
+    CheckConstraint("declared_valid_until > valid_from", name="ck_tariff_declared_validity"),
+    mysql_engine="InnoDB",
+)
+tariff_rates = Table(
+    "tariff_rates",
+    metadata,
+    Column("boe_id", String(30), primary_key=True),
+    Column("product", String(37), primary_key=True),
+    Column("geography", String(20), primary_key=True),
+    Column("position", SmallInteger, primary_key=True),
+    Column("label", String(30), nullable=False),
+    Column("api_tariff", String(5)),
+    Column("consumption_band", String(255)),
+    Column("fixed_eur_per_customer_month", Numeric(20, 10), nullable=False),
+    Column("variable_cents_per_kwh", Numeric(20, 10), nullable=False),
+    ForeignKeyConstraint(
+        ["boe_id", "product", "geography"],
+        ["tariff_periods.boe_id", "tariff_periods.product", "tariff_periods.geography"],
+    ),
+    mysql_engine="InnoDB",
+)
+scan_days = Table(
+    "boe_scan_days",
+    metadata,
+    Column("publication_day", Date, primary_key=True),
+    Column("has_diary", Boolean, nullable=False),
+    Column("scanned_at_utc", DateTime, nullable=False),
+    mysql_engine="InnoDB",
+)
+sync_state = Table(
+    "boe_sync_state",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=False),
+    Column("complete_through", Date, nullable=False),
+    mysql_engine="InnoDB",
+)
+failures = Table(
+    "boe_update_failures",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("occurred_at_utc", DateTime, nullable=False, index=True),
+    Column("publication_day", Date, nullable=False),
+    Column("phase", String(32), nullable=False),
+    Column("boe_id", String(30)),
+    Column("reason", Text, nullable=False),
+    mysql_engine="InnoDB",
+)
+tokens = Table(
+    "api_tokens",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("label", String(100), nullable=False),
+    Column(
+        "token_sha256",
+        LargeBinary(32).with_variant(VARBINARY(32), "mysql"),
+        unique=True,
+        nullable=False,
+    ),
+    Column("role", VARCHAR(8, collation="utf8mb4_bin"), nullable=False),
+    Column("created_at_utc", DateTime, nullable=False),
+    Column("revoked_at_utc", DateTime),
+    Column("latest_request_utc", DateTime),
+    Column("previous_request_utc", DateTime),
+    mysql_engine="InnoDB",
+    mysql_charset="utf8mb4",
+)
+
+fiscal_rules = Table(
+    "fiscal_rules",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("regime", String(12), nullable=False),
+    Column("tax_name", String(24), nullable=False),
+    Column("tax_use", String(32), nullable=False),
+    Column("unit", String(8), nullable=False),
+    Column("rate", Numeric(12, 6), nullable=False),
+    Column("basis", String(20), nullable=False),
+    Column("valid_from", Date, nullable=False),
+    Column("valid_until", Date, nullable=False),
+    Column("reference", String(20)),
+    UniqueConstraint("regime", "tax_name", "tax_use", "valid_from"),
+    CheckConstraint("valid_until > valid_from", name="ck_fiscal_rule_validity"),
+    mysql_engine="InnoDB",
+)
+fiscal_sources = Table(
+    "fiscal_sources",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("url", String(512, collation="utf8mb4_bin"), nullable=False, unique=True),
+    mysql_engine="InnoDB",
+    mysql_charset="utf8mb4",
+)
+fiscal_rule_sources = Table(
+    "fiscal_rule_sources",
+    metadata,
+    Column("rule_id", ForeignKey("fiscal_rules.id"), primary_key=True),
+    Column("position", SmallInteger, primary_key=True),
+    Column("source_id", ForeignKey("fiscal_sources.id"), nullable=False),
+    mysql_engine="InnoDB",
+)

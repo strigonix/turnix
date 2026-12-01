@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251219125601">
+  <metadatos>
+    <identificador>BOE-A-2008-11701</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="5251">Ministerio de Industria, Turismo y Comercio</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20080703</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Resolución de 3 de julio de 2008, de la Dirección General de Política Energética y Minas, por la que se hacen públicos los precios máximos de la tarifa de último recurso de gas natural.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20080710</fecha_publicacion>
+    <diario_numero>166</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>30257</pagina_inicial>
+    <pagina_final>30258</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2008/07/10/pdfs/A30257-30258.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia/>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/res/2008/07/03/(1)</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/res/2008/07/03/(1)">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/res"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2008-11701</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-07-03</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(1)</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/619"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/res"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2008-11701</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-07-03</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(1)</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/619"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5665"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6806"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6827"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/res/2008/07/03/(1)"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Resolución de 3 de julio de 2008, de la Dirección General de Política Energética y Minas, por la que se hacen públicos los precios máximos de la tarifa de último recurso de gas natural.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-07-10</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/res/2008/07/03/(1)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="619" orden="">Carburantes y combustibles</materia>
+      <materia codigo="3889" orden="">Gas</materia>
+      <materia codigo="5665" orden="">Precios</materia>
+      <materia codigo="6806" orden="">Suministro de energía</materia>
+      <materia codigo="6827" orden="">Tarifas</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el 12 de julio de 2007.</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2007-22459" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>Disposición transitoria 1.9 de la Orden ITC/3861/2007, de 28 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-2007-14486" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>art. 1 y la disposición adicional única del Real Decreto 1068/2007, de 27 de julio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1998-23284" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 34/1998, de 7 de octubre</texto>
+        </anterior>
+      </anteriores>
+      <posteriores/>
+    </referencias>
+    <alertas>
+      <alerta codigo="115" orden="">Energía</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="ATEXTO_NORMAL">
+La Ley 34/1998, de 7 de octubre, del Sector de Hidrocarburos, establece que la tarifa de último recurso será el precio máximo que podrán cobrar los comercializadores que hayan sido designados como suministradores de último recurso, a los consumidores que, de acuerdo con la normativa vigente para esta tarifa, tengan derecho a acogerse a la misma.
+La Ley 12/2007 de 2 de julio, por la que se modifica la Ley 34/1998, de 7 de octubre, del Sector de Hidrocarburos, con el fin de adaptarla a lo dispuesto en la Directiva 2003/55/CE del Parlamento Europeo y del Consejo, de 26 de junio de 2003, sobre normas comunes para el mercado interior del gas natural, establece en su disposición transitoria quinta que a partir del día 1 de julio de 2008 sólo podrán acogerse a la tarifa de último recurso aquellos consumidores conectados a gasoductos cuya presión sea menor o igual a 4 bar y cuyo consumo anual sea inferior a 3 GWh.
+El Real Decreto 1068/2007, de 27 de julio, por el que se regula la puesta en marcha del suministro de último recurso en el sector del gas natural establece en su artículo 1 las empresas comercializadoras que realizarán el suministro de último recurso en el territorio peninsular y Baleares.
+La Orden ITC/3861/2007, de 28 de diciembre, por la que se establece la tarifa de último recurso del sistema de gas natural para el año 2008, en su Disposición transitoria primera, apartado 9, determina el procedimiento de cálculo de los precios máximos de último recurso para sus revisiones de julio y octubre de 2008. Asimismo, el apartado 5 de su artículo 4 habilita a la Dirección General de Política Energética y Minas a establecer información adicional sobre el sistema de suministro de último recurso que deberán incluir los comercializadores de último recurso en sus facturas.
+En consecuencia, y de acuerdo con lo anteriormente expuesto, esta Dirección General de Política Energética y Minas ha resuelto:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Primero.-Desde las cero horas del día 12 de julio de 2008, los precios máximos de la tarifa de último recurso de suministro de gas natural serán los recogidos en el Anexo de la presente Resolución.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segundo.-Las facturaciones de los consumos correspondientes a los suministros de gas natural por canalización medidos por contador, relativas al periodo que incluya la fecha de entrada en vigor de esta Resolución, o en su caso, de otras Resoluciones anteriores o posteriores relativa al mismo periodo de facturación, se calcularán repartiendo proporcionalmente el consumo total correspondiente al periodo facturado a los días anteriores y posteriores a cada uno de dichas fechas, aplicando a los consumos resultantes del reparto los precios que corresponden a las distintas Resoluciones aplicables.
+Tercero.-Los comercializadores de último recurso deberán informar en todas sus facturas a los consumidores que cumplan las condiciones para acceder al suministro de último recurso, de que los consumidores son libres para elegir suministrador, y de la obligación de los comercializadores de último recurso de suministrarles a un precio no superior al precio máximo de la tarifa de último recurso que determina la Administración.
+Asimismo, incluirán en todas sus facturas el listado de empresas comercializadoras que publica la Comisión Nacional de Energía en cumplimiento de la Disposición Adicional única del Real Decreto 1068/2007, de 27 de julio, por el que se regula la puesta en marcha del suministro de último recurso, indicando sus teléfonos y páginas web y especificando qué empresas son comercializadoras de último recurso en la península y Baleares y cuales lo son en las Islas Canarias.
+</p>
+    <p class="ATEXTOySIGUIENTE">
+Cuarto.-La presente Resolución surtirá efectos a partir del día siguiente al de su publicación en el «Boletín Oficial del Estado».
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Madrid, 3 de julio de 2008.-El Director General de Política Energética y Minas, Jorge Sanz Oliva.
+</p>
+    <p class="NBC_SUBCAPITULO">
+ANEXO
+Precios máximos de la tarifa de último recurso</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="3">
+          <p>Tarifa</p>
+        </td>
+        <td colspan="2" rowspan="1">
+          <p>Término</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Fijo</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Variable</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>(€/Cliente)
+-
+mes</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>cent/kWh</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p> </p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p> </p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p> </p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.1 Consumo inferior o igual a 5.000 kWh/año 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,56</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>5,421427</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.2 Consumo superior a 5.000 kWh/año e inferior o igual a 50.000  kWh/año 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>5,72</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>4,657527</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.3 Consumo superior a 50.000 kWh/año e inferior o igual a 100.000 kWh/año	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>44,17</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3,715727</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>T.4 Consumo superior a 100.000 kWh/año 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>65,77</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3,448027</p>
+        </td>
+      </tr>
+    </table>
+  </texto>
+</documento>

@@ -96,12 +96,16 @@ jobs:
             printf '%s\n' "$changed"
             exit 1
           fi
-      - name: Check the release version
-        if: github.base_ref == 'main'
+      - name: Check package and OpenAPI versions
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          python3 scripts/check_release.py --base "$BASE_SHA" --require-final-changelog
+          if [[ "$BASE_REF" == main ]]; then
+            python3 scripts/check_release.py --base "$BASE_SHA" --require-final-changelog
+          else
+            python3 scripts/check_release.py
+          fi
 
   quality:
     if: github.event_name == 'pull_request' || vars.TURNIX_UPLOAD_COVERAGE == 'true'

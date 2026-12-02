@@ -21,27 +21,33 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], text=True)
 
 
-def check_changelog(version: str, finalize_on: date | None) -> None:
-    path = Path("CHANGELOG.md")
-    contents = path.read_text(encoding="utf-8")
-    headings = re.findall(r"^## (.+)$", contents, re.MULTILINE)
-    if not headings:
+def changelog_heading(contents: str) -> re.Match[str]:
+    heading = re.search(r"^## ([^\r\n]+)\r?$", contents, re.MULTILINE)
+    if heading is None:
         raise ValueError("The changelog must start with an entry for the current version.")
-    if finalize_on is not None and headings[0] == f"{version} (unreleased)":
-        path.write_text(
-            contents.replace(
-                f"## {version} (unreleased)\n", f"## {version} — {finalize_on.isoformat()}\n", 1
-            ),
-            encoding="utf-8",
-        )
-        return
-    heading = re.fullmatch(rf"{re.escape(version)} — (\d{{4}}-\d{{2}}-\d{{2}})", headings[0])
+    return heading
+
+
+def finalized_changelog(contents: str, version: str, release_on: date) -> str:
+    heading = changelog_heading(contents)
+    if heading[1] != f"{version} (unreleased)":
+        raise ValueError(f"Expected the first changelog entry to be {version} (unreleased).")
+    return (
+        contents[: heading.start(1)]
+        + f"{version} — {release_on.isoformat()}"
+        + contents[heading.end(1) :]
+    )
+
+
+def changelog_date(contents: str, version: str) -> date:
+    heading = re.fullmatch(
+        rf"{re.escape(version)} — (\d{{4}}-\d{{2}}-\d{{2}})", changelog_heading(contents)[1]
+    )
     if heading is None:
         raise ValueError(
-            "Finalize the current changelog entry before merging to main: "
-            "python3 scripts/check_release.py --finalize-changelog YYYY-MM-DD"
+            "The release commit must contain a dated changelog entry for the current version."
         )
-    date.fromisoformat(heading[1])
+    return date.fromisoformat(heading[1])
 
 
 def check_release(base: str) -> None:
@@ -69,15 +75,13 @@ def check_release(base: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="")
-    changelog = parser.add_mutually_exclusive_group()
-    changelog.add_argument("--require-final-changelog", action="store_true")
-    changelog.add_argument("--finalize-changelog", type=date.fromisoformat)
+    parser.add_argument("--require-final-changelog", action="store_true")
     args = parser.parse_args()
     try:
         check_release(args.base)
-        if args.require_final_changelog or args.finalize_changelog is not None:
+        if args.require_final_changelog:
             version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
-            check_changelog(version, args.finalize_changelog)
+            changelog_date(Path("CHANGELOG.md").read_text(encoding="utf-8"), version)
     except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(str(error)) from error
 

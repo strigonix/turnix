@@ -39,6 +39,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
           PUBLISHER: ${{ vars.TURNIX_PUBLISHER_LOGIN }}
+          RELEASE_APP: ${{ vars.TURNIX_RELEASE_APP_LOGIN }}
         run: |
           case "$BASE:$HEAD" in
             development:feature/?*) ;;
@@ -46,13 +47,23 @@ jobs:
               test "$HEAD_REPO" = "$REPOSITORY"
               test -n "$PUBLISHER" && test "${AUTHOR,,}" = "${PUBLISHER,,}" || exit 1
               ;;
-            main:development|main:hotfix/?*) test "$HEAD_REPO" = "$REPOSITORY" ;;
-            *) echo "Open feature/* or authorized migrations/* PRs against development, and development or hotfix/** PRs against main."; exit 1 ;;
+            main:release/?*)
+              test "$HEAD_REPO" = "$REPOSITORY"
+              test -n "$RELEASE_APP" && test "${AUTHOR,,}" = "${RELEASE_APP,,}" || exit 1
+              ;;
+            main:hotfix/?*) test "$HEAD_REPO" = "$REPOSITORY" ;;
+            *) echo "Use feature/* or authorized migrations/* for development, and an App promotion or hotfix/** for main."; exit 1 ;;
           esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify the promotion against its development snapshot
+        if: github.base_ref == 'main' && startsWith(github.head_ref, 'release/')
+        env:
+          RELEASE_REF: ${{ github.head_ref }}
+          RELEASE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/promote_release.py validate "$RELEASE_REF" "$RELEASE_HEAD"
       - name: Restrict migration pull requests to canonical BOE additions
         if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'migrations/')
         env:

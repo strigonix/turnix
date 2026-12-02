@@ -8,8 +8,9 @@
 - Generate native coverage reports from the pull request head. Keep an
   independent 80% line coverage floor for both backend and frontend.
 - Check the GitHub Pages publishing source before generating documentation.
-- Validate the dated changelog entry before merging a release to `main`
-  and again before tagging. Provide a command to finalize the entry.
+- Prepare promotions through an App-owned `release/*` branch. Date the
+  changelog automatically before opening the promotion PR, then remove the
+  branch after the approved merge.
 
 ## 0.7.0 — 2026-12-01
 

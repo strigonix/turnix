@@ -5,6 +5,7 @@ on:
     types: [created]
 
 permissions:
+  checks: read
   pull-requests: read
 
 concurrency:
@@ -30,6 +31,7 @@ jobs:
           COMMAND: ${{ github.event.comment.body }}
           COMMENTER: ${{ github.event.comment.user.login }}
           OWNER: ${{ vars.TURNIX_CODE_OWNER }}
+          RELEASE_APP: ${{ vars.TURNIX_RELEASE_APP_LOGIN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -39,8 +41,8 @@ jobs:
           fi
           expected_sha="${BASH_REMATCH[1]}"
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
-          read -r state draft base head repo sha < <(
-            jq -r '[.state, .draft, .base.ref, .head.ref, .head.repo.full_name, .head.sha] | join(" ")' <<< "$pr"
+          read -r state draft base head repo sha author < <(
+            jq -r '[.state, .draft, .base.ref, .head.ref, .head.repo.full_name, .head.sha, .user.login] | join(" ")' <<< "$pr"
           )
           if [[ "$state" != open || "$draft" != false || "$sha" != "$expected_sha" ]]; then
             echo "The pull request must be open, ready for review, and still point to the requested commit."
@@ -49,7 +51,15 @@ jobs:
           case "$base:$head" in
             development:feature/?*) method=squash ;;
             main:hotfix/?*) test "$repo" = "$GITHUB_REPOSITORY"; method=squash ;;
-            main:development) test "$repo" = "$GITHUB_REPOSITORY"; method=merge ;;
+            main:release/?*)
+              test "$repo" = "$GITHUB_REPOSITORY"
+              test -n "$RELEASE_APP" && test "${author,,}" = "${RELEASE_APP,,}"
+              [[ "$head" =~ ^release/[0-9]+\.[0-9]+\.[0-9]+$ ]]
+              gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=Required%20checks&filter=latest" |
+                jq -e 'any(.check_runs[]; .app.slug == "github-actions" and .conclusion == "success")' >/dev/null
+              method=merge
+              printf 'release_branch=%s\n' "$head" >> "$GITHUB_OUTPUT"
+              ;;
             *) echo "This branch route is not eligible for manual merge."; exit 1 ;;
           esac
           printf 'method=%s\nsha=%s\n' "$method" "$sha" >> "$GITHUB_OUTPUT"
@@ -69,4 +79,22 @@ jobs:
           METHOD: ${{ steps.plan.outputs.method }}
         shell: bash
         run: |
-          gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge"             -f "sha=$SHA" -f "merge_method=$METHOD" --jq '.merged' | grep -Fx true
+          set -o pipefail
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" \
+            -f "sha=$SHA" -f "merge_method=$METHOD" --jq '.merged' | grep -Fx true
+      - name: Delete the merged promotion branch
+        if: steps.plan.outputs.release_branch != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BRANCH: ${{ steps.plan.outputs.release_branch }}
+          SHA: ${{ steps.plan.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/$BRANCH")
+          head=$(jq -r --arg ref "refs/heads/$BRANCH" '.[] | select(.ref == $ref) | .object.sha' <<< "$refs")
+          if [[ -z "$head" ]]; then
+            exit 0
+          fi
+          test "$head" = "$SHA"
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH"

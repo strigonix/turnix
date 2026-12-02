@@ -2,7 +2,8 @@
 
 ## 0.7.2 (unreleased)
 
-- Use the GitHub branch node ID when signing the release changelog commit.
+- Preview the release merge before opening a PR and publish a signed commit
+  with both branch histories and the dated changelog.
 - Publish both coverage reports as CI artifacts and show the measured coverage
   for pull requests, including forks. Keep the 80% line minimum for each layer.
 - Resolve Code Quality findings in readiness handling, fiscal rules and the

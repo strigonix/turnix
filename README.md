@@ -163,8 +163,9 @@ Code Quality and coverage rules apply to `main`.
 - Develop improvements on `feature/**` and open a PR against `development`.
   Each feature is merged with **squash**.
 - To promote a version, the code owner runs **Prepare release promotion**
-  from `main`. The app takes a snapshot of `development`, dates the current
-  changelog entry in UTC and opens one `release/<version>` PR to `main`.
+  from `main`. The app checks the Git merge of `main` and `development`,
+  adds the current changelog entry with the UTC date and opens one signed
+  `release/<version>` PR to `main`.
   The code owner selects **Create a merge commit** after review and CI. The app removes
   the release branch after merging.
 - Start critical fixes from `main` on `hotfix/**` in this repository. Open a PR
@@ -177,9 +178,9 @@ Code Quality and coverage rules apply to `main`.
 
 The VPS publisher App is the only automated merge path. Its `migrations/*` PRs can reach `development` by squash after CI, without a human review.
 
-Leave the current changelog entry as `unreleased` in `development`. When
-preparing the next version, carry the published heading back from `main`
-in the next regular PR. A direct `hotfix/**` PR includes its own dated entry.
+Leave the first changelog entry as `unreleased` in `development`. The release
+app takes the published history from `main` and adds that first entry.
+A direct `hotfix/**` PR includes its own dated entry.
 If a PR's target branch changes, close and reopen it to run CI for the new target.
 
 ## License and data sources

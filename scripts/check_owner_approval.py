@@ -67,14 +67,14 @@ def decision(
     return False, "Wait for the code owner's approval of the current head commit."
 
 
-def publish(api: str, app_id: int, pull: dict, approved: bool, summary: str) -> None:
+def publish(api: str, app_slug: str, pull: dict, approved: bool, summary: str) -> None:
     sha = pull["head"]["sha"]
     external_id = f"turnix-owner-approval:{pull['number']}:{sha}"
     checks = pages(
         f"{api}/commits/{sha}/check-runs?check_name=Code%20owner%20approval&filter=all",
         "check_runs",
     )
-    own_checks = [check for check in checks if check["app"]["id"] == app_id]
+    own_checks = [check for check in checks if (check["app"] or {}).get("slug") == app_slug]
     if any(check["external_id"] != external_id for check in own_checks):
         approved = False
         summary = "This head commit has already been associated with another pull request."
@@ -102,7 +102,7 @@ def publish(api: str, app_id: int, pull: dict, approved: bool, summary: str) -> 
         github(f"{api}/check-runs/{existing['id']}", "PATCH", result)
 
 
-def reconcile(repo: str, app_id: int, owner: str, publisher: str) -> None:
+def reconcile(repo: str, app_slug: str, owner: str, publisher: str) -> None:
     api = f"repos/{repo}"
     pulls = [
         github(f"{api}/pulls/{item['number']}")
@@ -128,7 +128,7 @@ def reconcile(repo: str, app_id: int, owner: str, publisher: str) -> None:
             and current["head"]["sha"] == head
             and current["base"] == pull["base"]
         ):
-            publish(api, app_id, pull, approved, summary)
+            publish(api, app_slug, pull, approved, summary)
 
 
 def main() -> None:
@@ -136,11 +136,16 @@ def main() -> None:
     parser.add_argument("repository")
     args = parser.parse_args()
     owner = os.environ["TURNIX_CODE_OWNER"].strip()
-    app_id = int(os.environ["TURNIX_REVIEW_APP_ID"])
-    if not owner or app_id <= 0:
-        raise SystemExit("Set TURNIX_CODE_OWNER and a valid TURNIX_REVIEW_APP_ID.")
+    app_login = os.environ["TURNIX_RELEASE_APP_LOGIN"].strip().casefold()
+    if not owner or not app_login.endswith("[bot]") or app_login == "[bot]":
+        raise SystemExit("Set TURNIX_CODE_OWNER and TURNIX_RELEASE_APP_LOGIN.")
     try:
-        reconcile(args.repository, app_id, owner, os.getenv("TURNIX_PUBLISHER_LOGIN", "").strip())
+        reconcile(
+            args.repository,
+            app_login.removesuffix("[bot]"),
+            owner,
+            os.getenv("TURNIX_PUBLISHER_LOGIN", "").strip(),
+        )
     except subprocess.CalledProcessError as error:
         raise SystemExit(error.stderr or str(error)) from error
 

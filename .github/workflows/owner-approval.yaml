@@ -20,24 +20,24 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-slim
     timeout-minutes: 10
-    environment: protected-review
+    environment: protected-merge
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Authenticate the review App
+      - name: Authenticate with a token scoped to review checks
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          client-id: ${{ vars.TURNIX_REVIEW_APP_CLIENT_ID }}
-          private-key: ${{ secrets.TURNIX_REVIEW_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.TURNIX_MERGE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TURNIX_MERGE_APP_PRIVATE_KEY }}
           permission-checks: write
           permission-contents: read
           permission-pull-requests: read
       - name: Check reviews against current revisions
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          TURNIX_REVIEW_APP_ID: ${{ vars.TURNIX_REVIEW_APP_ID }}
+          TURNIX_RELEASE_APP_LOGIN: ${{ vars.TURNIX_RELEASE_APP_LOGIN }}
           TURNIX_CODE_OWNER: ${{ vars.TURNIX_CODE_OWNER }}
           TURNIX_PUBLISHER_LOGIN: ${{ vars.TURNIX_PUBLISHER_LOGIN }}
         run: python3 scripts/check_owner_approval.py "$GITHUB_REPOSITORY"

@@ -13,6 +13,7 @@ publish = SCRIPT_NAMESPACE["publish"]
 REPO = "strigonix/turnix"
 OWNER = "jayanezj"
 PUBLISHER = "turnix-publisher[bot]"
+RELEASE_APP = "turnix-release"
 
 
 def pull_for(author: str = "contributor", branch: str = "feature/example") -> dict[str, Any]:
@@ -101,14 +102,15 @@ def test_check_uses_a_current_unambiguous_head(
         assert resource.endswith("/reviews")
         return [review(1, "APPROVED")]
 
-    def post(api: str, app_id: int, pull: dict[str, Any], approved: bool, summary: str) -> None:
+    def post(api: str, app_slug: str, pull: dict[str, Any], approved: bool, summary: str) -> None:
+        assert app_slug == RELEASE_APP
         assert pull["head"]["sha"] == "head"
         checks.append(approved)
 
     monkeypatch.setitem(reconcile.__globals__, "github", get)
     monkeypatch.setitem(reconcile.__globals__, "pages", pages)
     monkeypatch.setitem(reconcile.__globals__, "publish", post)
-    reconcile(REPO, 100, OWNER, PUBLISHER)
+    reconcile(REPO, RELEASE_APP, OWNER, PUBLISHER)
     assert checks == expected
 
 
@@ -118,18 +120,18 @@ def test_withdrawn_approval_updates_only_the_review_apps_check(
     calls: list[tuple[str, str, dict[str, Any]]] = []
     own = {
         "id": 10,
-        "app": {"id": 100},
+        "app": {"slug": RELEASE_APP},
         "external_id": "turnix-owner-approval:6:head",
         "conclusion": "success",
     }
-    other = {**own, "id": 11, "app": {"id": 200}}
+    other = {**own, "id": 11, "app": {"slug": "other-app"}}
 
     def fake_api(resource: str, method: str, data: dict[str, Any]) -> None:
         calls.append((resource, method, data))
 
     monkeypatch.setitem(publish.__globals__, "github", fake_api)
     monkeypatch.setitem(publish.__globals__, "pages", lambda *_: [other, own])
-    publish(f"repos/{REPO}", 100, pull_for(), False, "Wait for approval.")
+    publish(f"repos/{REPO}", RELEASE_APP, pull_for(), False, "Wait for approval.")
     assert len(calls) == 1
     resource, method, body = calls[0]
     assert (resource, method) == (f"repos/{REPO}/check-runs/10", "PATCH")
@@ -145,12 +147,16 @@ def test_new_check_uses_the_head_without_inheriting_other_prs_approval(
     def fake_api(resource: str, method: str, data: dict[str, Any]) -> None:
         calls.append((resource, method, data))
 
-    previous = {"id": 11, "app": {"id": 100}, "external_id": "turnix-owner-approval:7:head"}
+    previous = {
+        "id": 11,
+        "app": {"slug": RELEASE_APP},
+        "external_id": "turnix-owner-approval:7:head",
+    }
     monkeypatch.setitem(publish.__globals__, "github", fake_api)
     monkeypatch.setitem(
         publish.__globals__, "pages", lambda *_: [previous] if used_on_another_pr else []
     )
-    publish(f"repos/{REPO}", 100, pull_for(), True, "Approved.")
+    publish(f"repos/{REPO}", RELEASE_APP, pull_for(), True, "Approved.")
     assert len(calls) == 1
     resource, method, body = calls[0]
     assert (resource, method) == (f"repos/{REPO}/check-runs", "POST")

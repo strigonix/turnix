@@ -370,13 +370,19 @@ def test_operation_reservation_and_explicit_recovery(database: Database) -> None
     with pytest.raises(ValueError):
         coordinator.request(first, "backup", "test")
     coordinator.request(second, "deploy", "test")
-    with pytest.raises(RuntimeError, match="interrupted"), coordinator.reserve(first) as active:
-        assert active is not None
-        active.heartbeat()
-        with coordinator.reserve(second) as deferred:
-            assert deferred is None
-        assert not coordinator.recover(first, "failed")
-        raise RuntimeError("interrupted")
+    interruption = RuntimeError("interrupted")
+    observed = None
+    try:
+        with coordinator.reserve(first) as active:
+            assert active is not None
+            active.heartbeat()
+            with coordinator.reserve(second) as deferred:
+                assert deferred is None
+            assert not coordinator.recover(first, "failed")
+            raise interruption
+    except RuntimeError as error:
+        observed = error
+    assert observed is interruption
 
     with ExitStack() as stack, pytest.raises(OperationsNeedRecovery):
         stack.enter_context(coordinator.reserve(second))

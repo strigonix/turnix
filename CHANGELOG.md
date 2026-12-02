@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3 — 2026-12-02
+
+- Make the MariaDB operation recovery test catch and verify the simulated
+  interruption explicitly so CodeQL can follow the recovery path.
+
 ## 0.7.2 — 2026-12-02
 
 - Preview the release merge before opening a PR and publish a signed commit

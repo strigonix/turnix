@@ -3,7 +3,7 @@
   "info": {
     "title": "Turnix",
     "description": "Official Spanish TUR gas tariffs and fiscal breakdowns. Dates use Spain's BOE publication calendar, Europe/Madrid. Decimal amounts are encoded as strings.",
-    "version": "0.7.1"
+    "version": "0.7.2"
   },
   "paths": {
     "/health/live": {

@@ -159,8 +159,7 @@ def territory_for(province: str) -> Territory:
             return Territory.CEUTA
         case "52":
             return Territory.MELILLA
-        case _:
-            return Territory.MAINLAND
+    return Territory.MAINLAND
 
 
 CANARY_WINDOWS = (
@@ -323,8 +322,7 @@ def regime_for(territory: Territory) -> Literal["state", "canary"] | None:
             return "state"
         case Territory.CANARY_ISLANDS:
             return "canary"
-        case _:
-            return None
+    return None
 
 
 def dates_for(profile: TaxProfile, catalog: FiscalCatalog = FISCAL_CATALOG_V1) -> set[date]:

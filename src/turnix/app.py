@@ -235,6 +235,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ):
                 return Health(status="ok")
         except SQLAlchemyError:
+            # Database errors make readiness fail without exposing connection details.
             pass
         return JSONResponse(status_code=503, content=Health(status="unavailable").model_dump())
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.1 (unreleased)
+## 0.7.1 — 2026-12-02
 
 - Run pull request CI for code changes and review state changes. Cancel
   superseded runs for the same pull request. Run only CodeQL after merges to

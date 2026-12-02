@@ -166,16 +166,15 @@ nativas de GitHub Code Quality y cobertura se aplican en `main`.
 - Para promocionar una versión, el code owner lanza **Prepare release
   promotion** desde `main`. La App toma el estado de `development`, fecha
   en UTC la entrada de la versión y abre una PR de `release/<versión>` a
-  `main`. Tras pasar CI, el code owner solicita un **commit de fusión**.
+  `main`. Tras la revisión y CI, el code owner selecciona **Create a merge commit**.
   La App elimina la rama de release después de fusionar.
 - Crea las correcciones críticas desde `main` en `hotfix/**` dentro de este
   repositorio. Abre una PR contra `main` para integrarla con **squash**.
   Si el arreglo aún falta en `development`, llévalo con otra PR desde `feature/**`.
-- Ambas ramas exigen PR y CI en verde. El code owner comenta
-  `/merge <SHA-completo-de-la-PR>` para fusionar esa revisión. En una PR ajena
-  ese comando es su aprobación. En una PR propia es la orden de fusión, sin
-  revisión adicional. Un nuevo commit requiere otro comando. Rebase está
-  deshabilitado como método de fusión.
+- Ambas ramas exigen PR y CI en verde. En una PR ajena, el code owner
+  aprueba la revisión vigente con **Review changes → Approve** y después
+  fusiona desde GitHub. En sus propias PR puede fusionar sin aprobación
+  adicional. Rebase está deshabilitado como método de fusión.
 
 La App publicadora del VPS es la única vía automática de fusión. Sus PR de `migrations/*` se integran en `development` con squash tras pasar CI, sin revisión humana.
 

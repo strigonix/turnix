@@ -7,6 +7,8 @@
   for pull requests, including forks. Keep the 80% line minimum for each layer.
 - Resolve Code Quality findings in readiness handling, fiscal rules and the
   MariaDB recovery test. Check explicit returns and unreachable code in CI.
+- Read actual GitHub reviews to check owner approval and use native pull
+  request merges. Keep automatic squash merges for the migration publisher.
 
 ## 0.7.1 — 2026-12-02
 

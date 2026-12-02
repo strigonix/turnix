@@ -156,8 +156,12 @@ references.
 ## Branches and pull requests
 
 - Develop improvements on `feature/**` and open a PR against `development`.
-  Each feature is merged with **squash**. Promote `development` to `main`
-  with a separate PR using a **merge commit**.
+  Each feature is merged with **squash**.
+- To promote a version, the code owner runs **Prepare release promotion**
+  from `main`. The app takes a snapshot of `development`, dates the current
+  changelog entry in UTC and opens one `release/<version>` PR to `main`.
+  The code owner requests a **merge commit** after CI passes. The app removes
+  the release branch after merging.
 - Start critical fixes from `main` on `hotfix/**` in this repository. Open a PR
   against `main` for a **squash** merge. Bring the fix into `development`
   through a follow-up `feature/**` PR if it is still missing there.
@@ -168,6 +172,11 @@ references.
   Rebase merging is disabled.
 
 The VPS publisher App is the only automated merge path. Its `migrations/*` PRs can reach `development` by squash after CI, without a human review.
+
+Leave the current changelog entry as `unreleased` in `development`. When
+preparing the next version, carry the published heading back from `main`
+in the next regular PR. A direct `hotfix/**` PR includes its own dated entry.
+If a PR's target branch changes, close and reopen it to run CI for the new target.
 
 ## License and data sources
 

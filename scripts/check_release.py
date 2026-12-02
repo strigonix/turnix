@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import tomllib
+from datetime import date
 from pathlib import Path
 
 INITIAL_RELEASE = "0.7.0"
@@ -18,6 +19,35 @@ def version_tuple(version: str) -> tuple[int, ...]:
 
 def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], text=True)
+
+
+def changelog_heading(contents: str) -> re.Match[str]:
+    heading = re.search(r"^## ([^\r\n]+)\r?$", contents, re.MULTILINE)
+    if heading is None:
+        raise ValueError("The changelog must start with an entry for the current version.")
+    return heading
+
+
+def finalized_changelog(contents: str, version: str, release_on: date) -> str:
+    heading = changelog_heading(contents)
+    if heading[1] != f"{version} (unreleased)":
+        raise ValueError(f"Expected the first changelog entry to be {version} (unreleased).")
+    return (
+        contents[: heading.start(1)]
+        + f"{version} — {release_on.isoformat()}"
+        + contents[heading.end(1) :]
+    )
+
+
+def changelog_date(contents: str, version: str) -> date:
+    heading = re.fullmatch(
+        rf"{re.escape(version)} — (\d{{4}}-\d{{2}}-\d{{2}})", changelog_heading(contents)[1]
+    )
+    if heading is None:
+        raise ValueError(
+            "The release commit must contain a dated changelog entry for the current version."
+        )
+    return date.fromisoformat(heading[1])
 
 
 def check_release(base: str) -> None:
@@ -45,9 +75,13 @@ def check_release(base: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="")
+    parser.add_argument("--require-final-changelog", action="store_true")
     args = parser.parse_args()
     try:
         check_release(args.base)
+        if args.require_final_changelog:
+            version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+            changelog_date(Path("CHANGELOG.md").read_text(encoding="utf-8"), version)
     except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(str(error)) from error
 

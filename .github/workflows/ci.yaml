@@ -3,13 +3,15 @@ name: CI
 on:
   pull_request:
     branches: [development, main]
-    types: [opened, reopened, synchronize, ready_for_review, edited]
-  push:
-    branches: [development]
+    types: [opened, reopened, synchronize, ready_for_review]
   workflow_call:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
@@ -23,6 +25,7 @@ jobs:
       security-events: write
 
   branch:
+    if: github.event_name == 'pull_request'
     name: Branch and version policy
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -36,6 +39,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
           PUBLISHER: ${{ vars.TURNIX_PUBLISHER_LOGIN }}
+          RELEASE_APP: ${{ vars.TURNIX_RELEASE_APP_LOGIN }}
         run: |
           case "$BASE:$HEAD" in
             development:feature/?*) ;;
@@ -43,13 +47,23 @@ jobs:
               test "$HEAD_REPO" = "$REPOSITORY"
               test -n "$PUBLISHER" && test "${AUTHOR,,}" = "${PUBLISHER,,}" || exit 1
               ;;
-            main:development|main:hotfix/?*) test "$HEAD_REPO" = "$REPOSITORY" ;;
-            *) echo "Open feature/* or authorized migrations/* PRs against development, and development or hotfix/** PRs against main."; exit 1 ;;
+            main:release/?*)
+              test "$HEAD_REPO" = "$REPOSITORY"
+              test -n "$RELEASE_APP" && test "${AUTHOR,,}" = "${RELEASE_APP,,}" || exit 1
+              ;;
+            main:hotfix/?*) test "$HEAD_REPO" = "$REPOSITORY" ;;
+            *) echo "Use feature/* or authorized migrations/* for development, and an App promotion or hotfix/** for main."; exit 1 ;;
           esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify the promotion against its development snapshot
+        if: github.base_ref == 'main' && startsWith(github.head_ref, 'release/')
+        env:
+          RELEASE_REF: ${{ github.head_ref }}
+          RELEASE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/promote_release.py validate "$RELEASE_REF" "$RELEASE_HEAD"
       - name: Restrict migration pull requests to canonical BOE additions
         if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'migrations/')
         env:
@@ -83,19 +97,21 @@ jobs:
             exit 1
           fi
       - name: Check the release version
-        if: github.event_name == 'push' || github.base_ref == 'main'
+        if: github.base_ref == 'main'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          python3 scripts/check_release.py --base "$BASE_SHA"
+          python3 scripts/check_release.py --base "$BASE_SHA" --require-final-changelog
 
   quality:
+    if: github.event_name == 'pull_request' || vars.TURNIX_UPLOAD_COVERAGE == 'true'
     name: Frontend coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
@@ -103,23 +119,29 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24.14.0
+      - name: Install backend tools
+        run: uv sync --locked --python 3.15.2
       - name: Check backend
+        if: github.event_name == 'pull_request'
         working-directory: .
         run: |
-          uv sync --locked --python 3.15.2
           uv run --no-sync ruff format --check .
           uv run --no-sync ruff check .
           uv run --no-sync mypy src tests
           uv run --no-sync turnix validate-migrations
-      - name: Check frontend
+      - name: Measure frontend coverage
         working-directory: frontend
         run: |
           npm ci
-          npm run lint
-          npm run check
           npx playwright install --with-deps chromium
           npm run test:coverage
           ../.venv/bin/python ../scripts/check_coverage.py coverage/cobertura-coverage.xml
+      - name: Run frontend validation on pull requests
+        if: github.event_name == 'pull_request'
+        working-directory: frontend
+        run: |
+          npm run lint
+          npm run check
           npm run build
           npm run test:e2e
       - name: Store the frontend coverage report
@@ -134,12 +156,14 @@ jobs:
         run: python3 scripts/build_docs.py "$RUNNER_TEMP/site"
 
   integration:
+    if: github.event_name == 'pull_request' || vars.TURNIX_UPLOAD_COVERAGE == 'true'
     name: Backend coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
@@ -183,6 +207,7 @@ jobs:
           echo "TURNIX_MIGRATION_DATABASE_URL=mysql+pymysql://ci_app:$db_password@127.0.0.1:13367/turnix_archive_test" >> "$GITHUB_ENV"
           echo "TURNIX_TEST_DB_URL=mysql+pymysql://ci_app:$db_password@127.0.0.1:13367/turnix_test" >> "$GITHUB_ENV"
       - name: Replay the published BOE chain in a fresh schema
+        if: github.event_name == 'pull_request'
         run: |
           uv run --no-sync turnix validate-migrations
           cp -R migrations/boe "$RUNNER_TEMP/boe-archive"
@@ -201,6 +226,11 @@ jobs:
           path: coverage.xml
           if-no-files-found: error
           retention-days: 7
+      - name: Check out the proposed merge for the image build
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Check the container image before merging to main
         if: github.event_name == 'pull_request' && github.base_ref == 'main'
         run: |
@@ -246,7 +276,7 @@ jobs:
   required:
     name: Required checks
     if: always()
-    needs: [branch, quality, integration, codeql]
+    needs: [branch, quality, integration, codeql, coverage-upload]
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
@@ -256,4 +286,20 @@ jobs:
           QUALITY: ${{ needs.quality.result }}
           INTEGRATION: ${{ needs.integration.result }}
           CODEQL: ${{ needs.codeql.result }}
-        run: test "$BRANCH:$QUALITY:$INTEGRATION:$CODEQL" = success:success:success:success
+          UPLOAD: ${{ needs.coverage-upload.result }}
+          PR: ${{ github.event_name == 'pull_request' }}
+          NATIVE_UPLOAD: >-
+            ${{ vars.TURNIX_UPLOAD_COVERAGE == 'true' &&
+                (github.event_name != 'pull_request' ||
+                 github.event.pull_request.head.repo.full_name == github.repository) }}
+          BASELINE: ${{ vars.TURNIX_UPLOAD_COVERAGE == 'true' }}
+        run: |
+          test "$CODEQL" = success
+          if [[ "$PR" == true ]]; then
+            test "$BRANCH:$QUALITY:$INTEGRATION" = success:success:success
+          elif [[ "$BASELINE" == true ]]; then
+            test "$QUALITY:$INTEGRATION" = success:success
+          fi
+          if [[ "$NATIVE_UPLOAD" == true ]]; then
+            test "$UPLOAD" = success
+          fi

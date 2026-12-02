@@ -1,6 +1,18 @@
 # Changelog
 
-## 0.7.0 (unreleased)
+## 0.7.1 — 2026-12-02
+
+- Run pull request CI for code changes and review state changes. Cancel
+  superseded runs for the same pull request. Run only CodeQL after merges to
+  `development` and generate the native coverage baseline on `main` when enabled.
+- Generate native coverage reports from the pull request head. Keep an
+  independent 80% line coverage floor for both backend and frontend.
+- Check the GitHub Pages publishing source before generating documentation.
+- Prepare promotions through an App-owned `release/*` branch. Date the
+  changelog automatically before opening the promotion PR, then remove the
+  branch after the approved merge.
+
+## 0.7.0 — 2026-12-01
 
 ### Added
 
@@ -18,15 +30,18 @@
   the version increases, builds the candidate image and verifies that it can
   apply both Alembic chains and seed the BOE history in an empty MariaDB.
 - Added a publication workflow for `main` that verifies the image, creates a
-  version tag, and publishes the image to GHCR. Deployment remains manual for
-  the first release.
-- Added a source-specific review policy check for `development`: regular PRs
-  need an editor approval for the current commit, while authorized
-  `migrations/*` PRs may merge automatically after CI succeeds.
+  version tag, and publishes the image to GHCR. The initial workflow did
+  not deploy the Compose stack to the VPS.
+- Added CodeQL for Python and JavaScript/TypeScript and enforced an 80% line
+  coverage floor per layer in pull request CI.
+- Added branch route checks and an owner-controlled merge workflow that
+  validates the reviewed commit and selects the merge method. CI limits
+  migration PRs to the configured publisher and new canonical BOE revisions.
 - Added a GitHub Pages site with Sphinx and TypeDoc references, persistent
   System, Light and Dark themes, and a footer that stays visible while
   scrolling. Links open in a new tab, including the link to the public
-  Swagger UI.
+  Swagger UI. The first Pages deployment succeeded after configuring
+  GitHub Actions as the publishing source and rerunning the failed job.
 
 ### Changed
 

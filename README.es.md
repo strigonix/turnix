@@ -156,6 +156,11 @@ elegir entre las dos referencias.
 
 ## Ramas y pull requests
 
+CI comprueba la calidad del código y exige al menos un 80 % de cobertura
+de líneas tanto en el backend como en el frontend. Adjunta ambos informes
+Cobertura a la ejecución de cada PR, incluidas las de forks. Las reglas
+nativas de GitHub Code Quality y cobertura se aplican en `main`.
+
 - Desarrolla las mejoras en `feature/**` y abre una PR contra `development`.
   Cada mejora se integra con **squash**.
 - Para promocionar una versión, el code owner lanza **Prepare release

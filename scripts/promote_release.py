@@ -70,10 +70,10 @@ def github(resource: str, data: dict | None = None):
     return json.loads(result.stdout)
 
 
-def release_head(repo: str, branch: str) -> str | None:
+def release_ref(repo: str, branch: str) -> dict | None:
     ref = f"refs/heads/{branch}"
     refs = github(f"repos/{repo}/git/matching-refs/heads/{branch}")
-    return next((entry["object"]["sha"] for entry in refs if entry["ref"] == ref), None)
+    return next((entry for entry in refs if entry["ref"] == ref), None)
 
 
 def prepare(repo: str) -> str:
@@ -86,18 +86,19 @@ def prepare(repo: str) -> str:
 
     branch = f"release/{version}"
     ref = f"refs/heads/{branch}"
-    head = release_head(repo, branch)
+    branch_ref = release_ref(repo, branch)
+    head = branch_ref["object"]["sha"] if branch_ref else None
     if head is None or head == development:
         contents = finalized_changelog(changelog_at(development), version, datetime.now(UTC).date())
-        if head is None:
-            github(f"{api}/git/refs", {"ref": ref, "sha": development})
+        if branch_ref is None:
+            branch_ref = github(f"{api}/git/refs", {"ref": ref, "sha": development})
         result = github(
             "graphql",
             {
                 "query": CREATE_COMMIT,
                 "variables": {
                     "input": {
-                        "branch": {"repositoryNameWithOwner": repo, "refName": ref},
+                        "branch": {"id": branch_ref["node_id"]},
                         "expectedHeadOid": development,
                         "message": {"headline": f"Finalize Turnix {version} changelog"},
                         "fileChanges": {
@@ -119,7 +120,8 @@ def prepare(repo: str) -> str:
     commit = github(f"{api}/commits/{head}")
     if not commit["commit"]["verification"]["verified"]:
         raise ValueError("GitHub did not verify the signature of the promotion commit.")
-    if release_head(repo, branch) != head:
+    current_ref = release_ref(repo, branch)
+    if current_ref is None or current_ref["object"]["sha"] != head:
         raise ValueError("The release branch changed during preparation.")
     query = urlencode({"head": f"{repo.split('/')[0]}:{branch}", "base": "main", "state": "open"})
     opened = github(f"{api}/pulls?{query}")

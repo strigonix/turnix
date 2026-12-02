@@ -1,6 +1,6 @@
 [project]
 name = "turnix"
-version = "0.7.1"
+version = "0.7.2"
 description = "Spanish TUR gas tariff API backed by official BOE publications"
 readme = "README.md"
 requires-python = ">=3.15.2,<3.16"
@@ -35,10 +35,12 @@ extend-exclude = ["migrations/boe/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+extend-select = ["RET502", "RET503"]
 
 [tool.mypy]
 python_version = "3.15"
 strict = true
+warn_unreachable = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

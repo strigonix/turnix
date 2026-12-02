@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.7.1 (unreleased)
+## 0.7.2 (unreleased)
+
+- Use the GitHub branch node ID when signing the release changelog commit.
+- Publish both coverage reports as CI artifacts and show the measured coverage
+  for pull requests, including forks. Keep the 80% line minimum for each layer.
+- Resolve Code Quality findings in readiness handling, fiscal rules and the
+  MariaDB recovery test. Check explicit returns and unreachable code in CI.
+
+## 0.7.1 — 2026-12-02
 
 - Run pull request CI for code changes and review state changes. Cancel
   superseded runs for the same pull request. Run only CodeQL after merges to

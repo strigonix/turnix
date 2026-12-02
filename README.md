@@ -155,6 +155,11 @@ references.
 
 ## Branches and pull requests
 
+CI checks code quality and requires at least 80% line coverage in both the
+backend and frontend. It attaches both Cobertura reports to each pull
+request's CI run, including pull requests from forks. GitHub's native
+Code Quality and coverage rules apply to `main`.
+
 - Develop improvements on `feature/**` and open a PR against `development`.
   Each feature is merged with **squash**.
 - To promote a version, the code owner runs **Prepare release promotion**

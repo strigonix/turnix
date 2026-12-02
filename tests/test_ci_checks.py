@@ -57,11 +57,27 @@ def test_release_against_git_tree(
     (frontend / "package-lock.json").write_text(
         json.dumps({"version": candidate, "packages": {"": {"version": candidate}}})
     )
+    (tmp_path / "openapi.json").write_text(json.dumps({"info": {"version": candidate}}))
 
     checked = run_check("check_release.py", "--base", base_tree, cwd=tmp_path)
     assert checked.returncode == bool(result)
     if result:
         assert result in checked.stderr
+
+
+def test_release_rejects_stale_openapi_without_base(tmp_path: Path) -> None:
+    (tmp_path / "pyproject.toml").write_text('[project]\nversion = "0.7.2"\n')
+    frontend = tmp_path / "frontend"
+    frontend.mkdir()
+    (frontend / "package.json").write_text('{"version":"0.7.2"}')
+    (frontend / "package-lock.json").write_text(
+        '{"version":"0.7.2","packages":{"":{"version":"0.7.2"}}}'
+    )
+    (tmp_path / "openapi.json").write_text('{"info":{"version":"0.7.1"}}')
+
+    checked = run_check("check_release.py", cwd=tmp_path)
+    assert checked.returncode == 1
+    assert "openapi.json declares 0.7.1, but pyproject.toml declares 0.7.2" in checked.stderr
 
 
 @pytest.mark.parametrize(

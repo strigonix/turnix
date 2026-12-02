@@ -96,12 +96,16 @@ jobs:
             printf '%s\n' "$changed"
             exit 1
           fi
-      - name: Check the release version
-        if: github.base_ref == 'main'
+      - name: Check package and OpenAPI versions
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          python3 scripts/check_release.py --base "$BASE_SHA" --require-final-changelog
+          if [[ "$BASE_REF" == main ]]; then
+            python3 scripts/check_release.py --base "$BASE_SHA" --require-final-changelog
+          else
+            python3 scripts/check_release.py
+          fi
 
   quality:
     if: github.event_name == 'pull_request' || vars.TURNIX_UPLOAD_COVERAGE == 'true'
@@ -135,7 +139,9 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npm run test:coverage
-          ../.venv/bin/python ../scripts/check_coverage.py coverage/cobertura-coverage.xml
+          echo '### Frontend line coverage' >> "$GITHUB_STEP_SUMMARY"
+          ../.venv/bin/python ../scripts/check_coverage.py coverage/cobertura-coverage.xml |
+            tee -a "$GITHUB_STEP_SUMMARY"
       - name: Run frontend validation on pull requests
         if: github.event_name == 'pull_request'
         working-directory: frontend
@@ -218,7 +224,9 @@ jobs:
         run: |
           uv run --no-sync pytest --cov=turnix --cov-precision=2 --cov-fail-under=80 \
             --cov-report=term-missing --cov-report=xml:coverage.xml
-          uv run --no-sync python scripts/check_coverage.py coverage.xml
+          echo '### Backend line coverage' >> "$GITHUB_STEP_SUMMARY"
+          uv run --no-sync python scripts/check_coverage.py coverage.xml |
+            tee -a "$GITHUB_STEP_SUMMARY"
       - name: Store the backend coverage report
         uses: actions/upload-artifact@v7
         with:

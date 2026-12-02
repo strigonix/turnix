@@ -155,21 +155,25 @@ references.
 
 ## Branches and pull requests
 
+CI checks code quality and requires at least 80% line coverage in both the
+backend and frontend. It attaches both Cobertura reports to each pull
+request's CI run, including pull requests from forks. GitHub's native
+Code Quality and coverage rules apply to `main`.
+
 - Develop improvements on `feature/**` and open a PR against `development`.
   Each feature is merged with **squash**.
 - To promote a version, the code owner runs **Prepare release promotion**
   from `main`. The app takes a snapshot of `development`, dates the current
   changelog entry in UTC and opens one `release/<version>` PR to `main`.
-  The code owner requests a **merge commit** after CI passes. The app removes
+  The code owner selects **Create a merge commit** after review and CI. The app removes
   the release branch after merging.
 - Start critical fixes from `main` on `hotfix/**` in this repository. Open a PR
   against `main` for a **squash** merge. Bring the fix into `development`
   through a follow-up `feature/**` PR if it is still missing there.
-- Both branches require PRs and passing CI. The code owner comments
-  `/merge <full-head-SHA>` to merge the exact revision. For someone else's PR
-  that command is the owner's approval. For the owner's own PR it is the
-  merge action itself, with no separate review. A new commit needs a new command.
-  Rebase merging is disabled.
+- Both branches require PRs and passing CI. For a PR opened by someone else,
+  the code owner selects **Review changes → Approve** for the current
+  revision and then merges from GitHub. The owner merges their own PRs
+  without a separate approval. Rebase merging is disabled.
 
 The VPS publisher App is the only automated merge path. Its `migrations/*` PRs can reach `development` by squash after CI, without a human review.
 

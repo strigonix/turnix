@@ -1,4 +1,5 @@
 import json
+import tomllib
 from datetime import date
 from importlib.metadata import version
 from pathlib import Path
@@ -15,10 +16,12 @@ from turnix.taxes import FISCAL_CATALOG
 def test_openapi_snapshot_and_protected_routes() -> None:
     app = create_app(Settings("mysql+pymysql://unused@localhost/unused", auto_ingest=False))
     contract = app.openapi()
-    assert contract == json.loads(
-        (Path(__file__).parents[1] / "openapi.json").read_text(encoding="utf-8")
-    )
-    assert contract["info"]["version"] == version("turnix")
+    root = Path(__file__).parents[1]
+    with (root / "pyproject.toml").open("rb") as manifest:
+        expected_version = tomllib.load(manifest)["project"]["version"]
+    assert version("turnix") == expected_version, "Run uv sync --locked to update Turnix."
+    assert contract["info"]["version"] == expected_version
+    assert contract == json.loads((root / "openapi.json").read_text(encoding="utf-8"))
     for path in ("/api/v1/prices/current", "/api/v1/prices/history"):
         operation = contract["paths"][path]["get"]
         assert operation["security"] == [{"ApiToken": []}]

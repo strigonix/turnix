@@ -1,4 +1,4 @@
-"""Validate the Turnix version in local package manifests before publishing."""
+"""Validate the Turnix version in package manifests and the OpenAPI snapshot."""
 
 import argparse
 import json
@@ -57,6 +57,11 @@ def check_release(base: str) -> None:
     lock = json.loads(Path("frontend/package-lock.json").read_text())
     if {package["version"], lock["version"], lock["packages"][""]["version"]} != {version}:
         raise ValueError("The Python package and frontend manifests must have the same version.")
+    openapi_version = json.loads(Path("openapi.json").read_text())["info"]["version"]
+    if openapi_version != version:
+        raise ValueError(
+            f"openapi.json declares {openapi_version}, but pyproject.toml declares {version}."
+        )
     if not base:
         return
     if not git("ls-tree", "--name-only", base):

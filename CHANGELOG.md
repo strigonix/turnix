@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.2 (unreleased)
+## 0.7.2 — 2026-12-02
 
 - Use the GitHub branch node ID when signing the release changelog commit.
 - Publish both coverage reports as CI artifacts and show the measured coverage

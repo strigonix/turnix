@@ -164,8 +164,8 @@ nativas de GitHub Code Quality y cobertura se aplican en `main`.
 - Desarrolla las mejoras en `feature/**` y abre una PR contra `development`.
   Cada mejora se integra con **squash**.
 - Para promocionar una versión, el code owner lanza **Prepare release
-  promotion** desde `main`. La App toma el estado de `development`, fecha
-  en UTC la entrada de la versión y abre una PR de `release/<versión>` a
+  promotion** desde `main`. La App comprueba la fusión de `main` y
+  `development`, añade la entrada con fecha UTC y abre una PR firmada de `release/<versión>` a
   `main`. Tras la revisión y CI, el code owner selecciona **Create a merge commit**.
   La App elimina la rama de release después de fusionar.
 - Crea las correcciones críticas desde `main` en `hotfix/**` dentro de este
@@ -178,10 +178,10 @@ nativas de GitHub Code Quality y cobertura se aplican en `main`.
 
 La App publicadora del VPS es la única vía automática de fusión. Sus PR de `migrations/*` se integran en `development` con squash tras pasar CI, sin revisión humana.
 
-Deja la entrada de la versión como `unreleased` en `development`. Al preparar
-la siguiente versión, copia desde `main` el encabezado ya publicado en la
-siguiente PR normal. Una PR directa de `hotfix/**` incluye su propia
-entrada fechada. Si cambia el destino de una PR, ciérrala y vuelve a abrirla
+Deja la primera entrada del changelog como `unreleased` en `development`.
+La App toma el histórico publicado de `main` y añade esa entrada.
+Una PR directa de `hotfix/**` incluye su propia entrada fechada.
+Si cambia el destino de una PR, ciérrala y vuelve a abrirla
 para ejecutar la CI con el nuevo destino.
 
 ## Licencia y fuentes

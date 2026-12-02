@@ -1,5 +1,6 @@
 import os
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from datetime import date
 from decimal import Decimal
 from io import BytesIO
@@ -377,8 +378,8 @@ def test_operation_reservation_and_explicit_recovery(database: Database) -> None
         assert not coordinator.recover(first, "failed")
         raise RuntimeError("interrupted")
 
-    with pytest.raises(OperationsNeedRecovery), coordinator.reserve(second):
-        pytest.fail("The interrupted operation must be recovered first.")
+    with ExitStack() as stack, pytest.raises(OperationsNeedRecovery):
+        stack.enter_context(coordinator.reserve(second))
     assert coordinator.recover(first, "failed")
     assert not coordinator.recover(first, "succeeded")
 

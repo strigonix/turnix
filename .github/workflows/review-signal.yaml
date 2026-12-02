@@ -1,0 +1,17 @@
+name: Pull request review signal
+
+on:
+  pull_request:
+    branches: [development, main]
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft, closed]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  signal:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    steps:
+      - run: echo "Pull request state changed."
